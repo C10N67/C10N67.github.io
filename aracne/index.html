@@ -203,6 +203,7 @@
 		}
 		.linkbtn { border: 0; background: none; padding: 0; cursor: pointer; color: var(--accent); font-size: 14px; }
 		.linkbtn:hover { text-decoration: underline; }
+		a.linkbtn { text-decoration: none; }
 		label.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text-muted); cursor: pointer; }
 		label.chk input { accent-color: var(--ink); }
 		@media (max-width: 960px) {
@@ -502,6 +503,7 @@
 			<a href="#ofertas" data-goto="applied">Candidaturas</a>
 			<a href="#ofertas" data-scope="intl">Internacional</a>
 			<a href="#ofertas" data-perfil="graduado">Recién graduado</a>
+			<a href="historial/">Historial</a>
 			<a href="#ajustes" data-tune>Ajustes</a>
 			<a href="https://github.com/C10N67/aracne/blob/main/reports/latest.md" target="_blank" rel="noopener">Último informe</a>
 		</nav>
@@ -573,6 +575,7 @@
 				<h2>Sigue tus candidaturas</h2>
 				<p class="if-off">No pierdas de vista las oportunidades a las que te has presentado.</p>
 				<p class="if-on" id="featApplied"></p>
+				<div class="row if-on"><a class="linkbtn" href="historial/">Ver el historial y lo que tardan en responder →</a></div>
 			</div>
 		</div>
 	</div>
@@ -741,6 +744,7 @@
 	];
 	const VIEW_TITLES = { pending: "Ofertas pendientes", applied: "Tus candidaturas", rejected: "Rechazadas", discarded: "Descartadas", all: "Todas las ofertas" };
 	const NOT_APPLIED = new Set(["", "no", "n", "-", "0", "false"]);
+	const RESPONSE_STATES = new Set(["entrevista", "prueba técnica", "oferta", "rechazada"]);
 
 	const $ = (id) => document.getElementById(id);
 	const store = {
@@ -1600,7 +1604,13 @@
 				const moved = v === "rechazada" && !was && prefs.view !== "rejected" && prefs.view !== "all"
 					? "Guardado · la oferta pasa a Rechazadas"
 					: was && v !== "rechazada" && prefs.view === "rejected" ? "Guardado · la oferta sale de Rechazadas" : "";
-				save(key, { estado: v }, `Estado «${v || "sin estado"}»: ${o.puesto} (${o.empresa || "sin empresa"})`, moved);
+				// Día en que respondió la empresa (para el historial): se pone con la primera respuesta
+				// y se quita si vuelves a «sin estado» o «no me interesa»
+				const patch = { estado: v };
+				if (RESPONSE_STATES.has(v)) { if (!o.fecha_respuesta) patch.fecha_respuesta = today(); }
+				else if (o.fecha_respuesta) patch.fecha_respuesta = "";
+				if ("fecha_respuesta" in patch && !header.includes("fecha_respuesta")) header.push("fecha_respuesta");
+				save(key, patch, `Estado «${v || "sin estado"}»: ${o.puesto} (${o.empresa || "sin empresa"})`, moved);
 			},
 		}, ...STATES.map(([v, l]) => el("option", { value: v, selected: v === st }, l)),
 			...(st && !STATES.some(([v]) => v === st) ? [el("option", { value: o.estado, selected: true }, o.estado)] : []));
