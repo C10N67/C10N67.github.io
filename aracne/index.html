@@ -106,7 +106,13 @@
 		body.connected .if-off { display: none !important; }
 
 		/* ---------- Cabecera ---------- */
-		header.top { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
+		header.top {
+			position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line);
+			background: color-mix(in srgb, var(--bg) 90%, transparent);
+			-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+		}
+		/* Al saltar a un apartado, que no quede debajo de la cabecera */
+		#ofertas, #apps { scroll-margin-top: calc(var(--head-h, 90px) + 16px); }
 		header.top .wrap { max-width: 1720px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 84px; padding-block: 12px; }
 		.brand { display: flex; align-items: center; text-decoration: none; color: var(--text); }
 		.brand span { font: 500 27px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
@@ -287,15 +293,22 @@
 		.scopes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-left: auto; }
 		.scopes select { border-radius: 999px; padding-inline: 14px; font-size: 14px; }
 		.scopes .seg button { display: inline-flex; align-items: center; gap: 7px; font-size: 17.5px; min-height: 36px; }
-		/* Sin elegir, solo la bandera (o el globo); elegido, también el nombre y el número */
-		.scopes .seg button[aria-pressed="false"] :is(.name:not(.always), .c) { display: none; }
-		.scopes .seg button[aria-pressed="false"]:has(.flag, svg) { padding-inline: 11px; }
 		.scopes .seg .c { margin-left: -2px; }
+		/* Cerrado, solo el icono de lo elegido (bandera, globo o todo); al pulsarlo se abren las opciones */
+		.scope-panel { display: none; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
+		.scopes.open .scope-panel { display: flex; }
+		.scope-btn { width: 44px; height: 44px; background: var(--card); }
+		.scope-btn .flag { width: 22px; height: 16px; }
+		.scope-btn svg.i { width: 20px; height: 20px; }
 		.flag { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; flex: none; vertical-align: -2px;
 			box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
 		.scopes .seg button svg { width: 18px; height: 18px; }
 		.scope-hint { font-size: 13px; color: var(--text-muted); margin: -6px 0 14px; text-align: right; }
-		@media (max-width: 700px) { .scopes { margin-left: 0; justify-content: flex-start; } .scope-hint { text-align: left; } }
+		@media (max-width: 700px) {
+			.scopes { margin-left: 0; justify-content: flex-start; }
+			.scope-panel { order: 2; justify-content: flex-start; }
+			.scope-hint { text-align: left; }
+		}
 		.country { font-weight: 600; color: var(--text); }
 		.with-flag { display: inline-flex; align-items: center; gap: 6px; }
 
@@ -555,6 +568,7 @@
 	<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6" /></symbol>
 	<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></symbol>
 	<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></symbol>
+	<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></symbol>
 	<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
 	<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
 	<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 21v-5h-5" /></symbol>
@@ -566,8 +580,7 @@
 			<span>Aracne</span>
 		</a>
 		<nav class="menu if-on" aria-label="Secciones">
-			<a href="#inicio" data-page="offers" aria-current="true" aria-label="Inicio" title="Inicio"><svg class="i"><use href="#i-home" /></svg></a>
-			<a href="#ofertas" data-page="offers">Ofertas</a>
+			<a href="#ofertas" data-page="offers" aria-current="true"><svg class="i"><use href="#i-home" /></svg>Ofertas</a>
 			<a href="#candidaturas" data-page="apps">Candidaturas</a>
 			<a href="historial/">Historial</a>
 			<a href="#ajustes" data-tune>Ajustes</a>
@@ -664,12 +677,15 @@
 			</div>
 
 			<div class="scopes" id="scopes">
+				<div class="scope-panel" id="scopePanel">
 				<select id="country" aria-label="País" hidden><option value="">Todos los países</option></select>
 				<div class="seg" role="group" aria-label="Dónde" id="scopeSeg">
 					<button type="button" data-scope="es" aria-pressed="true" data-name="España"><img class="flag" src="flags/es.svg" alt="" width="20" height="15" /><span class="name">España</span><span class="c"></span></button>
 					<button type="button" data-scope="intl" aria-pressed="false" data-name="Internacional"><svg class="i"><use href="#i-globe" /></svg><span class="name">Internacional</span><span class="c"></span></button>
-					<button type="button" data-scope="all" aria-pressed="false" data-name="Todo"><span class="name always">Todo</span><span class="c"></span></button>
+					<button type="button" data-scope="all" aria-pressed="false" data-name="Todo"><svg class="i"><use href="#i-layers" /></svg><span class="name">Todo</span><span class="c"></span></button>
 				</div>
+				</div>
+				<button class="iconbtn scope-btn" id="scopeBtn" type="button" aria-expanded="false" aria-controls="scopePanel"></button>
 			</div>
 		</div>
 		<p class="hint scope-hint" id="scopeHint" hidden>Países angloparlantes o donde se trabaja en inglés</p>
@@ -1552,10 +1568,16 @@
 		for (const btn of $("scopeSeg").querySelectorAll("button")) {
 			btn.setAttribute("aria-pressed", String(btn.dataset.scope === prefs.scope));
 			btn.querySelector(".c").textContent = scopeCounts[btn.dataset.scope];
-			btn.title = `${btn.dataset.name} · ${scopeCounts[btn.dataset.scope]} pendientes`;
+			btn.title = `${btn.dataset.name} · ${scopeCounts[btn.dataset.scope]} ${scopeCounts[btn.dataset.scope] === 1 ? "pendiente" : "pendientes"}`;
 			btn.setAttribute("aria-label", btn.title);
 		}
 		$("country").hidden = prefs.scope === "es";
+		// Botón cerrado: bandera del país elegido, de España, el globo o «todo»
+		const scName = { es: "España", intl: "Internacional", all: "Todo" }[prefs.scope];
+		const cName = prefs.scope !== "es" && prefs.country ? countryNames()[prefs.country] : "";
+		$("scopeBtn").replaceChildren(prefs.scope === "es" ? flagImg("ES") : cName ? (flagImg(prefs.country) || icon("globe")) : icon(prefs.scope === "intl" ? "globe" : "layers"));
+		$("scopeBtn").title = `${cName ? `${scName} · ${cName}` : scName} · ${scopeCounts[prefs.scope]} ${scopeCounts[prefs.scope] === 1 ? "pendiente" : "pendientes"} · pulsa para cambiar`;
+		$("scopeBtn").setAttribute("aria-label", $("scopeBtn").title);
 		$("scopeHint").hidden = prefs.scope !== "intl";
 		for (const btn of $("seg").querySelectorAll("button")) {
 			btn.setAttribute("aria-pressed", String(btn.dataset.view === prefs.view));
@@ -1827,12 +1849,15 @@
 		$("panel").hidden = page !== "offers";
 		$("apps").hidden = page !== "apps";
 		for (const a of document.querySelectorAll("nav.menu a[data-page]")) {
-			const current = page === "apps" ? a.dataset.page === "apps" : a.getAttribute("href") === "#inicio";
+			const current = a.dataset.page === page;
 			if (current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
 		}
 		$("q").placeholder = page === "apps" ? "Busca en tus candidaturas…" : "Busca un puesto o empresa…";
 		if (page === "apps") renderApps();
 	}
+	// Alto de la cabecera fija (cambia en el móvil, donde el menú va en dos líneas)
+	new ResizeObserver(([e]) => document.documentElement.style.setProperty("--head-h", `${Math.round(e.target.offsetHeight)}px`))
+		.observe(document.querySelector("header.top"));
 	window.addEventListener("hashchange", () => {
 		applyPage();
 		const target = { "#ofertas": "ofertas", "#candidaturas": "apps" }[location.hash];
@@ -1946,11 +1971,22 @@
 	});
 	$("runPerfil").value = prefs.runPerfil;
 	$("runPerfil").addEventListener("change", (e) => { prefs.runPerfil = e.target.value; savePrefs(); renderRun(); });
+	function openScopes(open) {
+		$("scopes").classList.toggle("open", open);
+		$("scopeBtn").setAttribute("aria-expanded", String(open));
+	}
+	$("scopeBtn").addEventListener("click", () => openScopes(!$("scopes").classList.contains("open")));
 	$("scopeSeg").addEventListener("click", (e) => {
 		const b = e.target.closest("button[data-scope]");
-		if (b) setScope(b.dataset.scope);
+		if (!b) return;
+		setScope(b.dataset.scope);
+		if (b.dataset.scope === "es") openScopes(false);   // en Internacional / Todo queda abierto para elegir país
 	});
-	$("country").addEventListener("change", (e) => { prefs.country = e.target.value; savePrefs(); render(); });
+	$("country").addEventListener("change", (e) => { prefs.country = e.target.value; savePrefs(); render(); openScopes(false); });
+	document.addEventListener("click", (e) => { if (!e.target.closest("#scopes")) openScopes(false); });
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && $("scopes").classList.contains("open")) { openScopes(false); $("scopeBtn").focus(); }
+	});
 	$("appSeg").addEventListener("click", (e) => {
 		const b = e.target.closest("button[data-app]");
 		if (b) { prefs.app = b.dataset.app; savePrefs(); renderApps(); }
