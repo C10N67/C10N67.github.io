@@ -326,8 +326,10 @@
 		/* España / Internacional */
 		/* Fila de filtros: estados a la izquierda, iconos a la derecha y el contador debajo */
 		#panel .filters .tools { margin-left: auto; }
-		#panel .filters .count { order: 3; flex-basis: 100%; text-align: right; margin: -4px 0 0; }
-		@media (max-width: 700px) { #panel .filters .count { text-align: left; } #panel .filters .tools { margin-left: 0; } }
+		@media (max-width: 700px) { #panel .filters .tools { margin-left: 0; } }
+		/* Contador de ofertas: al final de la lista */
+		.list-foot { margin: 22px 0 0; text-align: right; }
+		@media (max-width: 700px) { .list-foot { text-align: left; } }
 		#profileSeg .c { font: 11.5px var(--mono); margin-left: 8px; opacity: .75; }
 		/* Ordenar, fuente y solo remoto: iconos junto a la bandera */
 		.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; margin-left: auto; }
@@ -843,7 +845,6 @@
 			</select>
 			<select id="source" aria-label="Fuente" hidden><option value="">Todas las fuentes</option></select>
 			<input type="checkbox" id="remote" hidden />
-			<span class="count"><span id="count"></span> <span class="mono" id="stamp"></span></span>
 			<div class="tools">
 				<div class="tool" id="sortTool">
 					<button class="iconbtn tool-btn" id="sortBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sortMenu"><svg class="i"><use href="#i-sort" /></svg><span class="tdot" hidden></span></button>
@@ -871,6 +872,7 @@
 
 
 		<div class="list" id="list"></div>
+		<p class="count list-foot"><span id="count"></span> <span class="mono" id="stamp"></span></p>
 	</section>
 
 	<!-- Mis candidaturas: apartado propio (botón Candidaturas del menú) -->
