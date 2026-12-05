@@ -226,18 +226,6 @@
 			nav.menu a { font-size: 17px; flex: none; }
 		}
 
-		/* ---------- Franja de características ---------- */
-		.features { background: var(--surface); border-block: 1px solid var(--line-soft); }
-		.features .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 36px; }
-		.feat { display: flex; gap: 22px; align-items: flex-start; padding: 4px 32px; min-width: 0; }
-		.feat + .feat { border-left: 1px solid var(--line); }
-		.feat:first-child { padding-left: 0; }
-		.feat .ic { flex: none; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--moon); }
-		.feat .ic svg { width: 32px; height: 32px; stroke-width: 1.3; }
-		.feat h2 { margin: 6px 0 4px; font: 500 24px/1.2 var(--serif); }
-		.feat p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
-		.feat p b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-		.feat .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
 		.runstatus .dot { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
 		.runstatus a { text-decoration: none; white-space: nowrap; margin-left: 6px; }
 		.runstatus a:hover { text-decoration: underline; }
@@ -253,13 +241,6 @@
 		.linkbtn:hover { text-decoration: underline; }
 		label.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text-muted); cursor: pointer; }
 		label.chk input { accent-color: var(--ink); }
-		@media (max-width: 960px) {
-			.features .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 12px; }
-			.feat { padding: 18px 0; }
-			.feat + .feat { border-left: 0; border-top: 1px solid var(--line); }
-			.feat .ic { width: 60px; height: 60px; }
-			.feat .ic svg { width: 26px; height: 26px; }
-		}
 
 		main { padding-block: 44px 72px; }
 
@@ -398,7 +379,6 @@
 		}
 		.meta .age-fresh { color: var(--hot); font-weight: 600; }
 		.meta .age-fresh svg.i { color: var(--hot); }
-		.feat p .hot-n { color: var(--hot); }
 
 		/* Resumen desplegable */
 		.sum > summary {
@@ -645,27 +625,6 @@
 </header>
 
 <h1 class="sr-only">Aracne · Panel de candidaturas</h1>
-
-<section class="features" aria-label="Resumen">
-	<div class="wrap">
-		<div class="feat">
-			<span class="ic"><svg class="i"><use href="#i-filter" /></svg></span>
-			<div>
-				<h2>Filtros a tu medida</h2>
-				<p class="if-off">Puntuamos cada oferta según tu perfil para que encuentres exactamente lo que buscas.</p>
-				<p class="if-on" id="featOffers"></p>
-			</div>
-		</div>
-		<div class="feat">
-			<span class="ic"><svg class="i"><use href="#i-bookmark" /></svg></span>
-			<div>
-				<h2>Sigue tus candidaturas</h2>
-				<p class="if-off">No pierdas de vista las oportunidades a las que te has presentado.</p>
-				<p class="if-on" id="featApplied"></p>
-			</div>
-		</div>
-	</div>
-</section>
 
 <main class="wrap">
 
@@ -1575,20 +1534,6 @@
 
 	/* ---------- Render ---------- */
 	function renderStats() {
-		const sent = rows.filter(applied);
-		const inProcess = sent.filter((o) => ["entrevista", "prueba técnica", "oferta"].includes(state(o)));
-		const fresh = rows.filter((o) => daysAgo(o.encontrada) <= 7);
-		const pending = rows.filter((o) => !applied(o) && !discarded(o) && !rejected(o) && !tooOld(o));
-		const hiddenOld = rows.filter(tooOld).length;
-		const nRejected = rows.filter(rejected).length;
-		const b = (n) => el("b", {}, String(n));
-		const hot = rows.filter(isHot).length;
-		$("featOffers").replaceChildren(
-			...(hot ? [el("b", { class: "hot-n" }, String(hot)), hot === 1 ? " recién publicada sin revisar · " : " recién publicadas sin revisar · "] : []),
-			b(pending.length), " pendientes de revisar · ", b(fresh.length), " nuevas esta semana · ", b(rows.length), " guardadas");
-		$("featApplied").replaceChildren(b(sent.length), sent.length === 1 ? " candidatura enviada · " : " candidaturas enviadas · ",
-			b(inProcess.length), " en proceso · ", b(nRejected), nRejected === 1 ? " rechazada" : " rechazadas");
-
 		// Los contadores de estado, del apartado elegido (España / Internacional / Todo)
 		const sc = rows.filter((o) => inScope(o) && countryOk(o));
 		const counts = { pending: sc.filter((o) => !applied(o) && !discarded(o) && !rejected(o) && !tooOld(o)).length,
