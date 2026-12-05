@@ -25,6 +25,7 @@
 			--text-muted: #6d6058;
 			--ink: #2b2421;          /* botones principales */
 			--on-ink: #faf6f1;
+			--on-accent: #fdfbf8;    /* texto sobre --accent (botón de rastreo) */
 			--moon: #e7ddd2;         /* círculo del héroe, fondos de iconos */
 			--web: rgba(110, 88, 70, 0.30);
 			--web-strong: rgba(80, 62, 50, 0.55);
@@ -57,6 +58,7 @@
 				--text-muted: #b3a597;
 				--ink: #efe6dc;
 				--on-ink: #1b1714;
+				--on-accent: #1b1714;
 				--moon: #2f2823;
 				--web: rgba(230, 210, 190, 0.20);
 				--web-strong: rgba(230, 210, 190, 0.45);
@@ -139,6 +141,43 @@
 			background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
 		}
 		.account { position: relative; }
+		/* Botón de rastreo: dividido (lanzar | ajustes), del alto de Actualizar y con el color de acento */
+		.crawl { flex: none; }
+		.splitbtn {
+			position: relative; display: flex; height: 40px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+		}
+		.splitbtn button { display: grid; place-items: center; height: 40px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+		.splitbtn button:hover, .splitbtn button[aria-expanded="true"] { background: color-mix(in srgb, var(--on-accent) 14%, transparent); }
+		.splitbtn button:focus-visible { outline-offset: -4px; outline-color: var(--on-accent); }
+		.crawl-go { width: 44px; padding-left: 4px !important; border-radius: 999px 0 0 999px; }
+		.crawl-go svg { fill: currentColor; }
+		.crawl-more { width: 28px; padding-right: 4px !important; border-radius: 0 999px 999px 0;
+			border-left: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent) !important; }
+		.crawl-more svg { width: 15px; height: 15px; stroke-width: 2.2; }
+		.crawl-go:disabled { cursor: progress; }
+		.crawl.busy .crawl-go svg { animation: blink 1.2s ease-in-out infinite; }
+		@keyframes blink { 50% { opacity: .35; } }
+		@media (prefers-reduced-motion: reduce) { .crawl.busy .crawl-go svg { animation: none; opacity: .6; } }
+		.splitbtn .badge { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--bg); }
+		.splitbtn .badge.run { background: var(--ok); }
+		.splitbtn .badge.bad { background: var(--bad); }
+		.crawl .popover { display: grid; gap: 12px; width: min(320px, calc(100vw - 32px)); padding: 14px 16px 16px; }
+		.crawl .popover[hidden] { display: none; }
+		.crawl .popover .k { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: -6px; }
+		.crawl .runstatus { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+		.crawl .runstatus b { color: var(--text); }
+		.crawl .opt { display: grid; gap: 5px; }
+		.crawl .opt .lbl { font-size: 12.5px; color: var(--text-muted); }
+		.crawl .opt select { width: 100%; }
+		.crawl .hint { font-size: 12.5px; color: var(--text-muted); }
+		.opts { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+		.opts label { flex: 1; text-align: center; padding: 6px 10px; border-radius: 999px; cursor: pointer; font-size: 13.5px; white-space: nowrap; }
+		.opts input { position: absolute; opacity: 0; pointer-events: none; }
+		.opts label:has(input:checked) { background: var(--ink); color: var(--on-ink); }
+		.opts label:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+		.opts label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+		.crawl #runNow { justify-self: stretch; }
 		.account .popover { display: grid; gap: 4px; justify-items: start; min-width: 250px; padding: 14px 16px 16px; }
 		.account .popover[hidden] { display: none; }
 		.account .k { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
@@ -153,13 +192,17 @@
 			.hsearch #searchToggle { display: inline-grid; }
 			.hsearch .field {
 				display: none; position: absolute; z-index: 30; right: calc(100% + 6px); top: 50%; transform: translateY(-50%);
-				width: min(420px, calc(100vw - 32px - 132px - 6px)); height: 40px;
+				width: 420px; height: 40px;
 			}
 			.hsearch.open .field { display: flex; }
 			/* el menú va en la misma línea: se oculta mientras buscas para que no asome por detrás */
 			header.top:has(.hsearch.open) nav.menu { visibility: hidden; }
 		}
-		@media (max-width: 860px) { header.top:has(.hsearch.open) nav.menu { visibility: visible; } }
+		@media (max-width: 860px) {
+			header.top:has(.hsearch.open) nav.menu { visibility: visible; }
+			.top-actions:has(.hsearch.open) > :not(.hsearch) { display: none; }
+			.hsearch .field { width: calc(100vw - 32px - 46px); }
+		}
 		@media (max-width: 860px) { .hsearch input { font-size: 16px; } }   /* sin zoom al tocarlo en el móvil */
 
 		.btn {
@@ -184,7 +227,7 @@
 
 		/* ---------- Franja de características ---------- */
 		.features { background: var(--surface); border-block: 1px solid var(--line-soft); }
-		.features .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 36px; }
+		.features .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 36px; }
 		.feat { display: flex; gap: 22px; align-items: flex-start; padding: 4px 32px; min-width: 0; }
 		.feat + .feat { border-left: 1px solid var(--line); }
 		.feat:first-child { padding-left: 0; }
@@ -489,6 +532,7 @@
 	<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21V3Z" /></symbol>
 	<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6" /></symbol>
 	<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></symbol>
+	<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
 	<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
 	<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 21v-5h-5" /></symbol>
 </svg>
@@ -514,6 +558,34 @@
 					<button class="btn primary sm" type="submit">Buscar</button>
 				</div>
 			</form>
+			<div class="crawl" id="crawl">
+				<div class="splitbtn">
+					<button class="crawl-go" id="runGo" type="button" aria-label="Iniciar rastreo (solo España)" title="Iniciar rastreo (solo España)"><svg class="i"><use href="#i-bolt" /></svg></button>
+					<button class="crawl-more" id="crawlToggle" type="button" aria-label="Ajustes del rastreo" title="Ajustes del rastreo" aria-haspopup="true" aria-expanded="false" aria-controls="crawlMenu"><svg class="i"><use href="#i-chevron" /></svg></button>
+					<span class="badge" id="crawlBadge" hidden></span>
+				</div>
+				<div class="popover" id="crawlMenu" hidden>
+					<span class="k">Rastreo</span>
+					<p class="runstatus" id="runStatus" aria-live="polite"><span class="dot"></span><span>Consultando la última búsqueda…</span></p>
+					<div class="opt">
+						<span class="lbl" id="whereLbl">Dónde</span>
+						<div class="opts" role="radiogroup" aria-labelledby="whereLbl">
+							<label title="Unos minutos. Las búsquedas automáticas también son solo de España."><input type="radio" name="alcance" value="espana" checked /> Solo España</label>
+							<label id="todoOpt" title="España y los países del apartado Internacional. Va despacio para que LinkedIn no la corte: unos 25 min."><input type="radio" name="alcance" value="todo" /> + Extranjero</label>
+						</div>
+						<span class="hint" id="whereHint" hidden></span>
+					</div>
+					<label class="opt"><span class="lbl">Qué búsqueda</span>
+						<select id="runPerfil" title="Las dos búsquedas van por separado: cada una con sus términos y su apartado">
+							<option value="ambas">Las dos búsquedas</option>
+							<option value="especializada">🎯 Especializada</option>
+							<option value="graduado">🎓 Recién graduado</option>
+						</select>
+					</label>
+					<label class="chk" title="Abrir el issue y enviar el email con las ofertas nuevas"><input type="checkbox" id="notify" /> Enviar avisos</label>
+					<button class="btn primary sm" id="runNow" type="button">Iniciar rastreo</button>
+				</div>
+			</div>
 			<button class="iconbtn" id="refresh" type="button" aria-label="Actualizar" title="Actualizar: volver a leer las ofertas de GitHub"><svg class="i"><use href="#i-refresh" /></svg></button>
 			<div class="account">
 				<button class="iconbtn" id="account" type="button" aria-label="Conexión con GitHub" title="Conexión con GitHub" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenu"><svg class="i"><use href="#i-user" /></svg></button>
@@ -532,26 +604,6 @@
 
 <section class="features" aria-label="Resumen">
 	<div class="wrap">
-		<div class="feat">
-			<span class="ic"><svg class="i"><use href="#i-bolt" /></svg></span>
-			<div>
-				<h2>Rastreo automático</h2>
-				<p class="if-off">Recolectamos ofertas de múltiples portales de empleo cada mañana.</p>
-				<div class="if-on">
-					<p class="runstatus" id="runStatus" aria-live="polite"><span class="dot"></span><span>Consultando la última búsqueda…</span></p>
-					<div class="row">
-						<button class="btn primary sm" id="runEsBtn" type="button" data-alcance="espana">Solo España</button>
-						<button class="btn sm" id="runBtn" type="button" data-alcance="todo">España + extranjero</button>
-						<select id="runPerfil" aria-label="Qué búsqueda lanzar" title="Las dos búsquedas van por separado: cada una con sus términos y su apartado">
-							<option value="ambas">Las dos búsquedas</option>
-							<option value="especializada">🎯 Especializada</option>
-							<option value="graduado">🎓 Recién graduado</option>
-						</select>
-						<label class="chk" title="Abrir el issue y enviar el email con las ofertas nuevas"><input type="checkbox" id="notify" /> Enviar avisos</label>
-					</div>
-				</div>
-			</div>
-		</div>
 		<div class="feat">
 			<span class="ic"><svg class="i"><use href="#i-filter" /></svg></span>
 			<div>
@@ -1049,22 +1101,32 @@
 		}
 		$("runStatus").replaceChildren(el("span", { class: "dot " + dot }), el("span", {}, ...text),
 			...(link ? [el("a", { href: safeUrl(link), target: "_blank", rel: "noopener noreferrer" }, "Ver registro ↗")] : []));
+		$("crawlBadge").className = "badge " + dot;
+		$("crawlBadge").hidden = dot !== "run" && dot !== "bad";
 		const busy = run.waitingSince || isRunning(w);
 		// Qué búsqueda está en marcha: la que acabas de lanzar o la que dice el título de la ejecución
 		const active = run.waitingSince ? run.alcance : /todo|extranjero/i.test(whereOf(w)) ? "todo" : "espana";
-		$("runBtn").hidden = prefs.runPerfil === "graduado";   // la de recién graduado es solo en España
-		for (const b of RUN_BTNS()) {
-			b.disabled = !!busy;
-			b.textContent = busy && b.dataset.alcance === active ? "Buscando…" : RUN_LABELS[b.dataset.alcance];
-			b.title = busy ? "Ya hay una búsqueda en marcha" : RUN_TITLES[b.dataset.alcance];
-		}
+		// La de recién graduado es solo en España
+		const todo = document.querySelector('input[name="alcance"][value="todo"]');
+		todo.disabled = prefs.runPerfil === "graduado";
+		if (todo.disabled && crawlAlcance === "todo") setAlcance("espana");
+		$("whereHint").hidden = !todo.disabled && crawlAlcance !== "todo";
+		$("whereHint").textContent = todo.disabled ? "La búsqueda de recién graduado es solo en España."
+			: "Va despacio para que LinkedIn no la corte: unos 25 min.";
+		const what = RUN_LABELS[crawlAlcance];
+		$("crawl").classList.toggle("busy", !!busy);
+		for (const b of [$("runGo"), $("runNow")]) b.disabled = !!busy;
+		const tip = busy ? `Buscando ofertas (${active === "todo" ? "España + extranjero" : "solo España"})…` : `Iniciar rastreo (${what})`;
+		$("runGo").title = tip; $("runGo").setAttribute("aria-label", tip);
+		$("runNow").textContent = busy ? "Buscando…" : `Iniciar rastreo · ${what}`;
 	}
-	const RUN_BTNS = () => [$("runEsBtn"), $("runBtn")];
-	const RUN_LABELS = { espana: "Solo España", todo: "España + extranjero" };
-	const RUN_TITLES = {
-		espana: "Busca ahora solo en España (unos minutos). Las búsquedas automáticas también son solo de España.",
-		todo: "Busca ahora en España y en los países del apartado Internacional. Va despacio para que LinkedIn no la corte: unos 25 min.",
-	};
+	/* Dónde se rastrea al pulsar el botón: de base, solo España (no se guarda entre visitas) */
+	let crawlAlcance = "espana";
+	const RUN_LABELS = { espana: "solo España", todo: "España + extranjero" };
+	function setAlcance(v) {
+		crawlAlcance = v;
+		for (const r of document.querySelectorAll('input[name="alcance"]')) r.checked = r.value === v;
+	}
 	/* Dónde buscó una ejecución: va en su título («Buscar empleo · solo España») */
 	const whereOf = (w) => ((w && w.display_title) || "").split(" · ").slice(1).join(" · ");
 	function schedulePoll(ms) {
@@ -1112,7 +1174,7 @@
 	}
 	/* alcance: «espana» (búsqueda rápida, solo España) o «todo» (también el extranjero, ≈ 25 min) */
 	async function launch(alcance) {
-		for (const b of RUN_BTNS()) b.disabled = true;
+		for (const b of [$("runGo"), $("runNow")]) b.disabled = true;
 		run.alcance = alcance;
 		run.error = "";
 		run.baseline = run.last ? run.last.id : 0;
@@ -1740,20 +1802,27 @@
 			$("searchToggle").title = open ? "Cerrar la búsqueda" : "Buscar ofertas";
 			if (open) $("q").focus();
 		} else {
-			$("accountMenu").hidden = !open;
-			$("account").setAttribute("aria-expanded", String(open));
+			const [menu, btn] = which === "crawl" ? ["crawlMenu", "crawlToggle"] : ["accountMenu", "account"];
+			$(menu).hidden = !open;
+			$(btn).setAttribute("aria-expanded", String(open));
 		}
 	}
-	$("searchToggle").addEventListener("click", () => { openPop("account", false); openPop("search", !$("searchForm").classList.contains("open")); });
-	$("account").addEventListener("click", () => { openPop("search", false); openPop("account", $("accountMenu").hidden); });
+	const POPS = { search: [".hsearch", "searchToggle", () => $("searchForm").classList.contains("open")],
+		crawl: [".crawl", "crawlToggle", () => !$("crawlMenu").hidden],
+		account: [".account", "account", () => !$("accountMenu").hidden] };
+	for (const [which, [, btn, isOpen]] of Object.entries(POPS)) {
+		$(btn).addEventListener("click", () => {
+			const open = !isOpen();
+			for (const other of Object.keys(POPS)) if (other !== which) openPop(other, false);
+			openPop(which, open);
+		});
+	}
 	document.addEventListener("click", (e) => {
-		if (!e.target.closest(".hsearch")) openPop("search", false);
-		if (!e.target.closest(".account")) openPop("account", false);
+		for (const [which, [sel]] of Object.entries(POPS)) if (!e.target.closest(sel)) openPop(which, false);
 	});
 	document.addEventListener("keydown", (e) => {
 		if (e.key !== "Escape") return;
-		if (!$("accountMenu").hidden) { openPop("account", false); $("account").focus(); }
-		if ($("searchForm").classList.contains("open")) { openPop("search", false); $("searchToggle").focus(); }
+		for (const [which, [, btn, isOpen]] of Object.entries(POPS)) if (isOpen()) { openPop(which, false); $(btn).focus(); }
 	});
 
 	$("logout").addEventListener("click", () => {
@@ -1804,7 +1873,9 @@
 	$("q").addEventListener("input", render);
 	$("notify").checked = !!prefs.notify;
 	$("notify").addEventListener("change", (e) => { prefs.notify = e.target.checked; savePrefs(); });
-	for (const b of RUN_BTNS()) b.addEventListener("click", () => launch(b.dataset.alcance));
+	$("runGo").addEventListener("click", () => launch(crawlAlcance));
+	$("runNow").addEventListener("click", () => { openPop("crawl", false); launch(crawlAlcance); });
+	for (const r of document.querySelectorAll('input[name="alcance"]')) r.addEventListener("change", () => { setAlcance(r.value); renderRun(); });
 	// Al volver a la pestaña, refrescar el estado si no hay nada en seguimiento.
 	document.addEventListener("visibilitychange", () => {
 		if (!document.hidden && token && !run.tracking && !run.waitingSince) pollRun();
