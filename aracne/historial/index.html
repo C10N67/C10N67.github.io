@@ -82,9 +82,7 @@
 		/* ---------- Cabecera ---------- */
 		header.top { border-bottom: 1px solid var(--line); }
 		header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 84px; padding-block: 12px; }
-		.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
-		.brand svg { width: 52px; height: 52px; }
-		.brand svg path { fill: none; stroke: currentColor; stroke-width: .7; }
+		.brand { display: flex; align-items: center; text-decoration: none; color: var(--text); }
 		.brand span { font: 500 27px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
 		.back {
 			margin-left: auto; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text);
@@ -93,7 +91,6 @@
 		.back:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
 		@media (max-width: 860px) {
 			header.top .wrap { min-height: 0; }
-			.brand svg { width: 40px; height: 40px; }
 			.brand span { font-size: 22px; }
 		}
 
@@ -191,7 +188,6 @@
 <header class="top">
 	<div class="wrap">
 		<a class="brand" href="../" aria-label="Volver al panel de Aracne">
-			<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20.0 20.0L19.4 2.0M20.0 20.0L32.8 7.3M20.0 20.0L38.0 19.7M20.0 20.0L32.6 32.9M20.0 20.0L19.7 38.0M20.0 20.0L8.0 33.4M20.0 20.0L2.0 21.1M20.0 20.0L7.8 6.8M19.9 16.4Q21.1 17.4 22.7 17.4Q22.8 18.9 23.8 19.9Q22.7 21.1 22.6 22.5Q21.1 22.7 19.9 23.8Q18.9 22.8 17.5 22.8Q17.3 21.3 16.3 20.2Q17.3 18.9 17.5 17.3Q18.9 17.3 19.9 16.4M19.8 12.3Q22.5 14.2 26.0 14.3Q26.1 17.5 28.3 19.9Q26.1 22.5 25.8 26.1Q22.4 26.2 19.9 28.4Q17.6 26.3 14.6 26.3Q14.1 22.9 11.6 20.5Q14.1 17.7 14.7 14.2Q17.6 14.2 19.8 12.3M19.6 7.2Q23.8 10.6 29.3 11.1Q29.6 16.1 32.9 19.8Q29.4 23.9 28.9 29.3Q23.7 29.8 19.8 33.5Q16.1 30.1 11.2 30.0Q10.5 24.6 6.6 20.8Q10.4 16.4 11.1 10.8Q16.0 10.5 19.6 7.2M19.4 1.2Q25.5 6.4 33.3 7.3Q33.6 14.4 38.4 19.7Q33.5 25.5 33.0 33.0Q25.5 33.0 19.7 37.2Q14.5 33.4 7.5 34.0Q7.2 26.5 2.8 21.1Q7.4 15.0 7.9 7.2Q14.5 6.4 19.4 1.2" /></svg>
 			<span>Aracne</span>
 		</a>
 		<a class="back" href="../">← Volver al panel</a>

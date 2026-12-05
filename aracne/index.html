@@ -105,12 +105,11 @@
 
 		/* ---------- Cabecera ---------- */
 		header.top { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
-		header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 84px; padding-block: 12px; }
-		.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
-		.brand svg { width: 52px; height: 52px; }
-		.brand svg path { fill: none; stroke: currentColor; stroke-width: .7; }
+		header.top .wrap { max-width: 1720px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 84px; padding-block: 12px; }
+		.brand { display: flex; align-items: center; text-decoration: none; color: var(--text); }
 		.brand span { font: 500 27px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
-		nav.menu { display: flex; align-items: center; gap: 4px 30px; margin-inline: auto; }
+		.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+		nav.menu { display: flex; align-items: center; gap: 4px 22px; margin-inline: auto; }
 		nav.menu a {
 			display: inline-flex; align-items: center; gap: 6px; padding: 10px 2px 8px;
 			font: 500 18.5px var(--serif); color: var(--text); text-decoration: none;
@@ -118,7 +117,48 @@
 		}
 		nav.menu a:hover { border-bottom-color: var(--line); }
 		nav.menu a[aria-current="true"] { border-bottom-color: var(--text); padding-inline: 12px; }
-		.top-actions { display: flex; gap: 8px; align-items: center; }
+		.top-actions { position: relative; display: flex; gap: 6px; align-items: center; }
+		.iconbtn {
+			display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; cursor: pointer;
+			border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text);
+		}
+		.iconbtn:hover, .iconbtn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); }
+		.iconbtn:disabled { opacity: .55; cursor: progress; }
+		/* Buscador: en pantallas anchas, siempre a la vista; en las demás, una lupa que lo despliega */
+		.hsearch .field {
+			display: flex; align-items: center; gap: 2px; width: 270px; padding: 0 4px 0 14px;
+			background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+		}
+		.hsearch .field:focus-within { border-color: var(--text-muted); }
+		.hsearch .field > svg { width: 16px; height: 16px; color: var(--text-muted); }
+		.hsearch input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; padding: 9px 8px; font-size: 14.5px; }
+		.hsearch input::placeholder { color: var(--text-muted); }
+		.hsearch .field .btn, .hsearch #searchToggle { display: none; }
+		.popover {
+			position: absolute; right: 0; top: calc(100% + 10px); z-index: 30;
+			background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+		}
+		.account { position: relative; }
+		.account .popover { display: grid; gap: 4px; justify-items: start; min-width: 250px; padding: 14px 16px 16px; }
+		.account .popover[hidden] { display: none; }
+		.account .k { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+		.account .repo { font: 500 14px var(--mono); text-decoration: none; word-break: break-all; }
+		.account .repo:hover { text-decoration: underline; }
+		.account .note { margin-bottom: 10px; }
+		/* Si el menú no cabe en la misma línea, baja a una segunda */
+		@media (max-width: 1259px) {
+			nav.menu { order: 3; width: 100%; margin: 0; }
+			.top-actions { margin-left: auto; }
+		}
+		@media (max-width: 1559px) {
+			.hsearch #searchToggle { display: inline-grid; }
+			.hsearch .field {
+				display: none; position: absolute; right: 0; top: calc(100% + 10px); z-index: 30;
+				width: min(440px, calc(100vw - 32px)); padding: 4px 4px 4px 16px; box-shadow: var(--shadow);
+			}
+			.hsearch.open .field { display: flex; }
+			.hsearch .field .btn { display: inline-flex; }
+		}
 
 		.btn {
 			display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
@@ -134,48 +174,10 @@
 
 		@media (max-width: 860px) {
 			header.top .wrap { min-height: 0; gap: 6px 12px; }
-			.brand svg { width: 40px; height: 40px; }
 			.brand span { font-size: 22px; }
 			.top-actions { margin-left: auto; }
 			nav.menu { order: 3; width: 100%; margin: 0; gap: 18px; overflow-x: auto; scrollbar-width: none; }
 			nav.menu a { font-size: 17px; flex: none; }
-			.top-actions .btn .lbl { display: none; }
-			.top-actions .btn { padding: 9px 11px; }
-		}
-
-		/* ---------- Héroe ---------- */
-		.hero { position: relative; overflow: hidden; }
-		.hero .wrap { position: relative; z-index: 1; min-height: 430px; display: flex; flex-direction: column; justify-content: center; padding-block: 56px 60px; }
-		.hero-copy { max-width: 600px; }
-		.hero h1 { margin: 0; font: 500 clamp(76px, 11vw, 136px)/.92 var(--serif); letter-spacing: -.012em; }
-		.hero .tagline { margin: 10px 0 0; font: italic 400 clamp(27px, 3.3vw, 38px)/1.15 var(--serif); }
-		.hero .lede { margin: 22px 0 0; font: 500 clamp(19px, 1.8vw, 22px)/1.45 var(--serif); max-width: 30em; }
-		.searchbar {
-			margin-top: 30px; display: flex; align-items: center; max-width: 572px;
-			background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 4px 4px 20px;
-			box-shadow: var(--shadow);
-		}
-		.searchbar svg { width: 20px; height: 20px; color: var(--text-muted); }
-		.searchbar input {
-			flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; padding: 12px 12px; font-size: 15.5px;
-		}
-		.searchbar input::placeholder { color: var(--text-muted); }
-		.searchbar:focus-within { border-color: var(--text-muted); }
-		.searchbar .btn { padding: 12px 34px; font-size: 18px; }
-		.art { position: absolute; inset: 0 0 0 auto; width: min(64%, 860px); pointer-events: none; color: var(--text); }
-		.art svg { width: 100%; height: 100%; }
-		.art .moon { fill: var(--moon); }
-		.art .webs { fill: none; stroke: var(--web); stroke-width: 1; }
-		.art .thread { stroke: var(--web-strong); stroke-width: 1; }
-		@media (max-width: 860px) {
-			.hero .wrap { min-height: 0; padding-block: 40px 44px; }
-			.art { width: 100%; opacity: .55; inset: 0 -30% 0 auto; }
-			.art .spider-g { display: none; }
-			.searchbar .btn { padding: 11px 20px; }
-		}
-		@media (prefers-reduced-motion: no-preference) {
-			.art .spider-g { animation: dangle 6s ease-in-out infinite alternate; transform-origin: 300px 0; }
-			@keyframes dangle { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
 		}
 
 		/* ---------- Franja de características ---------- */
@@ -491,14 +493,13 @@
 	<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 21v-5h-5" /></symbol>
 </svg>
 
-<header class="top">
+<header class="top" id="inicio">
 	<div class="wrap">
 		<a class="brand" href="https://github.com/C10N67/aracne" target="_blank" rel="noopener" aria-label="Aracne en GitHub">
-			<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20.0 20.0L19.4 2.0M20.0 20.0L32.8 7.3M20.0 20.0L38.0 19.7M20.0 20.0L32.6 32.9M20.0 20.0L19.7 38.0M20.0 20.0L8.0 33.4M20.0 20.0L2.0 21.1M20.0 20.0L7.8 6.8M19.9 16.4Q21.1 17.4 22.7 17.4Q22.8 18.9 23.8 19.9Q22.7 21.1 22.6 22.5Q21.1 22.7 19.9 23.8Q18.9 22.8 17.5 22.8Q17.3 21.3 16.3 20.2Q17.3 18.9 17.5 17.3Q18.9 17.3 19.9 16.4M19.8 12.3Q22.5 14.2 26.0 14.3Q26.1 17.5 28.3 19.9Q26.1 22.5 25.8 26.1Q22.4 26.2 19.9 28.4Q17.6 26.3 14.6 26.3Q14.1 22.9 11.6 20.5Q14.1 17.7 14.7 14.2Q17.6 14.2 19.8 12.3M19.6 7.2Q23.8 10.6 29.3 11.1Q29.6 16.1 32.9 19.8Q29.4 23.9 28.9 29.3Q23.7 29.8 19.8 33.5Q16.1 30.1 11.2 30.0Q10.5 24.6 6.6 20.8Q10.4 16.4 11.1 10.8Q16.0 10.5 19.6 7.2M19.4 1.2Q25.5 6.4 33.3 7.3Q33.6 14.4 38.4 19.7Q33.5 25.5 33.0 33.0Q25.5 33.0 19.7 37.2Q14.5 33.4 7.5 34.0Q7.2 26.5 2.8 21.1Q7.4 15.0 7.9 7.2Q14.5 6.4 19.4 1.2" /></svg>
 			<span>Aracne</span>
 		</a>
 		<nav class="menu if-on" aria-label="Secciones">
-			<a href="#inicio" aria-current="true" aria-label="Inicio"><svg class="i"><use href="#i-home" /></svg></a>
+			<a href="#inicio" aria-current="true" aria-label="Inicio" title="Inicio"><svg class="i"><use href="#i-home" /></svg></a>
 			<a href="#ofertas" data-goto="pending">Ofertas</a>
 			<a href="#ofertas" data-goto="applied">Candidaturas</a>
 			<a href="#ofertas" data-scope="intl">Internacional</a>
@@ -508,35 +509,29 @@
 			<a href="https://github.com/C10N67/aracne/blob/main/reports/latest.md" target="_blank" rel="noopener">Último informe</a>
 		</nav>
 		<div class="top-actions if-on">
-			<button class="btn soft" id="refresh" type="button" title="Volver a leer las ofertas de GitHub"><svg class="i"><use href="#i-refresh" /></svg><span class="lbl">Actualizar</span></button>
-			<button class="btn" id="logout" type="button" title="Borrar el token de este navegador"><svg class="i"><use href="#i-user" /></svg><span class="lbl">Desconectar</span></button>
+			<form class="hsearch" id="searchForm" role="search">
+				<button class="iconbtn" id="searchToggle" type="button" aria-label="Buscar ofertas" title="Buscar ofertas" aria-expanded="false" aria-controls="searchField"><svg class="i"><use href="#i-search" /></svg></button>
+				<div class="field" id="searchField">
+					<svg class="i"><use href="#i-search" /></svg>
+					<input type="search" id="q" placeholder="Busca un puesto o empresa…" aria-label="Buscar ofertas" autocomplete="off" />
+					<button class="btn primary sm" type="submit">Buscar</button>
+				</div>
+			</form>
+			<button class="iconbtn" id="refresh" type="button" aria-label="Actualizar" title="Actualizar: volver a leer las ofertas de GitHub"><svg class="i"><use href="#i-refresh" /></svg></button>
+			<div class="account">
+				<button class="iconbtn" id="account" type="button" aria-label="Conexión con GitHub" title="Conexión con GitHub" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenu"><svg class="i"><use href="#i-user" /></svg></button>
+				<div class="popover" id="accountMenu" hidden>
+					<span class="k">Leyendo el repositorio</span>
+					<a class="repo" id="repoName" href="https://github.com/C10N67/aracne" target="_blank" rel="noopener">C10N67/aracne</a>
+					<span class="note">data/ofertas.csv · rama main</span>
+					<button class="btn sm" id="logout" type="button" title="Borrar el token de este navegador">Desconectar</button>
+				</div>
+			</div>
 		</div>
 	</div>
 </header>
 
-<section class="hero" id="inicio">
-	<div class="art" aria-hidden="true">
-		<svg viewBox="0 0 640 520" preserveAspectRatio="xMaxYMid slice">
-			<circle class="moon" cx="330" cy="300" r="238" />
-			<path class="webs" d="M470.0 210.0L799.9 203.0M470.0 210.0L784.6 309.8M470.0 210.0L718.9 426.7M470.0 210.0L649.4 487.0M470.0 210.0L525.9 535.2M470.0 210.0L417.9 535.9M470.0 210.0L320.4 504.1M470.0 210.0L217.0 421.9M470.0 210.0L166.6 339.9M470.0 210.0L140.0 212.6M470.0 210.0L154.5 113.3M470.0 210.0L207.1 10.5M470.0 210.0L302.4 -74.3M470.0 210.0L425.5 -117.0M470.0 210.0L512.6 -117.2M470.0 210.0L625.4 -81.1M470.0 210.0L726.0 1.8M470.0 210.0L785.7 113.9M491.1 209.6Q488.9 212.5 490.9 216.0Q486.8 218.8 486.4 223.5Q482.3 223.7 481.0 226.9Q476.5 227.2 473.5 231.3Q470.1 229.0 466.8 230.8Q464.2 227.7 460.4 228.4Q458.4 224.1 453.9 222.9Q454.5 219.4 451.6 218.0Q452.1 213.7 448.7 210.2Q451.6 207.3 450.4 203.8Q453.7 201.6 453.4 197.6Q457.6 196.1 459.1 191.6Q463.8 192.3 467.2 189.1Q470.0 190.9 472.7 188.5Q475.8 192.2 480.1 191.9Q482.2 196.1 487.0 197.3Q486.6 201.5 489.9 203.7Q488.4 207.0 491.1 209.6M514.8 209.0Q509.2 216.0 512.2 224.3Q505.2 230.3 506.0 240.7Q498.0 241.0 496.2 248.3Q485.4 248.0 478.0 256.2Q470.3 251.4 462.6 255.7Q456.9 250.0 448.2 253.3Q444.2 243.1 434.5 240.3Q435.6 232.0 429.2 228.7Q430.4 218.6 422.9 210.4Q428.2 204.2 424.1 196.7Q432.9 191.2 433.4 181.4Q443.4 179.2 447.5 170.1Q457.2 172.1 463.9 165.7Q469.9 168.8 475.7 162.7Q482.1 170.7 491.1 170.0Q495.5 178.3 505.7 179.6Q505.2 190.3 512.6 196.5Q509.3 203.5 514.8 209.0M544.4 208.4Q536.3 219.7 542.9 233.2Q527.4 242.1 524.6 258.2Q512.4 260.7 509.7 274.5Q493.8 270.7 483.1 280.4Q470.8 273.7 458.7 281.2Q450.2 271.7 437.3 275.9Q429.5 260.6 412.7 256.4Q415.1 243.9 405.3 238.9Q408.0 223.3 396.9 210.6Q403.8 200.3 396.0 187.9Q410.1 179.7 410.9 164.7Q426.2 162.2 431.7 149.0Q448.1 148.6 459.6 134.6Q469.8 142.0 479.9 134.4Q490.0 146.9 504.5 145.3Q510.4 159.6 525.2 162.6Q525.3 179.4 537.8 189.4Q534.0 200.0 544.4 208.4M570.1 207.9Q558.6 222.5 566.7 239.8Q546.8 252.8 543.9 275.3Q527.5 277.8 523.8 295.4Q501.7 295.8 486.6 315.4Q470.1 301.6 453.5 308.2Q442.1 294.9 424.4 300.5Q414.4 279.4 392.0 273.7Q390.8 257.8 371.9 252.6Q379.6 229.5 367.2 210.8Q381.2 197.3 375.5 181.0Q391.1 169.6 389.2 149.1Q409.3 144.0 415.9 124.2Q439.7 123.3 456.8 103.2Q470.0 117.6 483.3 111.4Q497.9 126.6 518.8 123.3Q528.0 140.3 550.2 141.8Q552.1 165.6 572.2 179.4Q561.0 195.3 570.1 207.9M600.1 207.2Q583.8 227.4 592.8 251.4Q570.6 269.1 570.8 299.9Q547.4 299.4 541.2 318.7Q512.5 320.9 493.3 347.7Q470.7 333.0 448.2 345.6Q432.2 325.8 407.7 331.6Q397.2 303.3 370.6 295.7Q370.9 271.1 349.3 260.0Q358.5 233.0 343.0 211.0Q356.9 192.6 345.7 170.2Q364.1 156.0 359.0 129.9Q388.3 119.8 399.4 89.6Q429.8 97.2 451.2 79.7Q469.1 93.5 486.7 81.5Q504.9 100.8 530.9 95.9Q544.5 119.3 574.7 122.5Q576.4 153.2 601.8 171.3Q587.9 191.3 600.1 207.2M636.8 206.4Q612.6 231.1 620.2 260.5Q595.6 282.7 599.1 321.0Q569.3 321.9 561.6 347.6Q523.3 346.9 496.9 376.7Q470.7 360.2 444.5 377.2Q423.4 350.5 392.0 355.0Q378.7 324.8 345.2 320.2Q344.3 287.8 315.5 272.6Q329.3 238.7 311.8 211.3Q325.2 188.2 306.5 160.4Q339.6 141.5 343.7 107.4Q373.8 99.1 382.5 66.2Q420.8 71.6 448.2 46.4Q469.4 66.6 490.4 54.9Q515.7 74.0 551.1 62.8Q564.0 95.1 597.8 101.8Q597.8 139.0 626.2 160.4Q615.4 186.1 636.8 206.4M672.6 206.0Q643.2 234.3 652.4 268.1Q617.0 294.6 614.2 340.0Q581.7 342.0 574.1 373.4Q531.3 374.1 502.0 411.3Q470.7 387.4 439.5 403.0Q415.9 378.7 380.3 392.0Q362.5 351.0 320.8 341.3Q321.7 303.9 289.6 287.5Q300.3 245.5 273.3 211.5Q297.6 185.6 283.5 154.3Q319.2 130.0 321.4 87.8Q359.8 79.2 373.6 41.4Q414.4 46.1 442.9 14.5Q469.0 34.3 494.9 15.0Q523.0 42.2 562.9 32.0Q577.6 73.8 616.2 85.4Q618.2 128.8 653.0 154.2Q643.5 183.1 672.6 206.0M705.0 205.2Q674.5 239.8 689.4 281.0Q649.6 309.2 649.7 359.4Q607.5 363.7 595.8 402.1Q544.1 399.9 508.8 439.8Q471.3 415.4 434.1 436.7Q407.3 407.8 366.5 422.9Q342.9 374.4 291.1 362.4Q290.7 318.2 250.4 297.9Q267.6 250.4 239.8 211.9Q264.6 181.8 243.8 145.4Q289.3 119.0 294.6 72.5Q341.0 61.7 358.8 18.0Q406.7 19.9 440.5 -20.6Q470.4 0.1 500.4 -25.9Q530.5 11.1 574.0 3.8Q598.0 54.6 650.3 70.8Q653.4 116.0 697.3 140.3Q678.0 176.5 705.0 205.2M724.6 204.2Q695.8 243.0 717.2 289.1Q674.5 325.6 677.3 387.7Q625.2 388.2 607.6 428.4Q551.9 422.6 514.5 464.1Q472.0 438.6 429.9 464.0Q397.3 424.3 348.6 432.3Q324.5 385.3 268.1 377.2Q276.0 330.9 240.8 311.4Q247.5 256.6 204.8 212.1Q242.8 174.7 230.4 129.5Q265.6 99.2 255.3 44.2Q315.9 36.2 342.2 -10.4Q397.3 -9.3 436.3 -56.8Q469.7 -22.7 503.0 -40.2Q540.0 -10.9 592.4 -30.6Q619.5 29.1 679.7 48.7Q673.2 101.6 711.9 130.5Q693.4 171.6 724.6 204.2M767.8 203.6Q725.6 245.6 740.3 295.5Q693.9 335.2 697.3 402.7Q641.5 413.3 623.9 469.1Q562.1 461.7 520.8 510.3Q472.7 481.2 425.3 512.4Q392.2 469.0 341.7 483.2Q310.7 417.0 244.3 396.8Q245.5 348.7 196.7 331.4Q217.0 265.6 181.1 212.3Q212.4 173.0 186.5 125.6Q240.5 94.3 243.6 37.3Q303.6 21.1 326.6 -37.2Q387.8 -30.5 430.9 -77.3Q470.0 -48.5 509.1 -77.1Q550.3 -32.8 609.3 -42.5Q634.3 16.5 695.9 32.4Q695.8 93.2 745.9 128.1Q728.1 170.3 767.8 203.6M807.6 203.0Q759.1 251.6 774.8 309.5Q724.0 348.4 729.7 418.1Q670.2 427.4 655.2 485.1Q578.5 485.0 525.9 546.1Q472.0 508.0 418.5 536.1Q378.2 495.5 317.6 518.3Q289.4 447.3 221.0 428.9Q218.6 367.8 160.4 341.7Q183.6 270.4 143.2 212.6Q187.3 169.3 168.6 116.9Q221.1 76.2 218.4 5.7Q283.2 -5.5 306.5 -64.7Q377.2 -65.8 427.3 -128.1Q470.7 -91.9 514.2 -122.8Q558.3 -67.4 622.0 -73.6Q651.2 -10.9 720.7 2.6Q720.0 73.7 774.9 114.5Q759.1 163.9 807.6 203.0" />
-			<g class="spider-g">
-				<line class="thread" x1="300" y1="0" x2="300" y2="322" />
-				<use href="#spider" x="276" y="314" width="48" height="48" />
-			</g>
-		</svg>
-	</div>
-	<div class="wrap">
-		<div class="hero-copy">
-			<h1>Aracne</h1>
-			<p class="tagline" lang="en">Crawling the web for work</p>
-			<form class="searchbar if-on" id="searchForm" role="search">
-				<svg class="i"><use href="#i-search" /></svg>
-				<input type="search" id="q" placeholder="Busca un puesto, empresa o palabra clave…" aria-label="Buscar ofertas" autocomplete="off" />
-				<button class="btn primary" type="submit">Buscar</button>
-			</form>
-		</div>
-	</div>
-</section>
+<h1 class="sr-only">Aracne · Panel de candidaturas</h1>
 
 <section class="features" aria-label="Resumen">
 	<div class="wrap">
@@ -836,6 +831,8 @@
 		header = table[0] || [];
 		rows = table.slice(1).map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ""])));
 		sha = body.sha;
+		const repo = /github\.com\/([^/]+\/[^/]+)\/blob\//.exec(body.html_url || "");
+		if (repo) { $("repoName").textContent = repo[1]; $("repoName").href = `https://github.com/${repo[1]}`; }
 	}
 	async function commit(message) {
 		const r = await fetch(API, {
@@ -1741,7 +1738,31 @@
 		canWrite = true;
 		start();
 	});
+	/* ---------- Cabecera: buscador desplegable y menú de la cuenta ---------- */
+	function openPop(which, open) {
+		if (which === "search") {
+			$("searchForm").classList.toggle("open", open);
+			$("searchToggle").setAttribute("aria-expanded", String(open));
+			if (open) $("q").focus();
+		} else {
+			$("accountMenu").hidden = !open;
+			$("account").setAttribute("aria-expanded", String(open));
+		}
+	}
+	$("searchToggle").addEventListener("click", () => { openPop("account", false); openPop("search", !$("searchForm").classList.contains("open")); });
+	$("account").addEventListener("click", () => { openPop("search", false); openPop("account", $("accountMenu").hidden); });
+	document.addEventListener("click", (e) => {
+		if (!e.target.closest(".hsearch")) openPop("search", false);
+		if (!e.target.closest(".account")) openPop("account", false);
+	});
+	document.addEventListener("keydown", (e) => {
+		if (e.key !== "Escape") return;
+		if (!$("accountMenu").hidden) { openPop("account", false); $("account").focus(); }
+		if ($("searchForm").classList.contains("open")) { openPop("search", false); $("searchToggle").focus(); }
+	});
+
 	$("logout").addEventListener("click", () => {
+		openPop("account", false);
 		store.del(TOKEN_KEY); token = null; rows = []; header = []; sha = null;
 		clearTimeout(run.timer); Object.assign(run, { last: null, waitingSince: 0, baseline: 0, tracking: null, error: "" });
 		showConnect();
@@ -1787,6 +1808,7 @@
 		e.preventDefault();
 		if ($("q").value.trim() && prefs.view !== "all" && !rows.some(matches)) setView("all");
 		else render();
+		openPop("search", false);
 		$("ofertas").scrollIntoView({ block: "start" });
 	});
 	$("sort").value = prefs.sort;
