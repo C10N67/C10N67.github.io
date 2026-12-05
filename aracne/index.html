@@ -26,6 +26,9 @@
 			--ink: #2b2421;          /* botones principales */
 			--on-ink: #faf6f1;
 			--on-accent: #fdfbf8;    /* texto sobre --accent (botón de rastreo) */
+			--s-app: #2f6fb5;        /* historial: candidaturas (validado contra --card) */
+			--s-rej: #c4512f;        /* historial: rechazos */
+			--grid: rgba(120, 98, 78, 0.14);
 			--moon: #e7ddd2;         /* círculo del héroe, fondos de iconos */
 			--web: rgba(110, 88, 70, 0.30);
 			--web-strong: rgba(80, 62, 50, 0.55);
@@ -59,6 +62,9 @@
 				--ink: #efe6dc;
 				--on-ink: #1b1714;
 				--on-accent: #1b1714;
+				--s-app: #5f9be0;
+				--s-rej: #e0805f;
+				--grid: rgba(230, 210, 190, 0.10);
 				--moon: #2f2823;
 				--web: rgba(230, 210, 190, 0.20);
 				--web-strong: rgba(230, 210, 190, 0.45);
@@ -112,7 +118,7 @@
 			-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 		}
 		/* Al saltar a un apartado, que no quede debajo de la cabecera */
-		#ofertas, #apps { scroll-margin-top: calc(var(--head-h, 90px) + 16px); }
+		#ofertas, #apps, #hist { scroll-margin-top: calc(var(--head-h, 90px) + 16px); }
 		header.top .wrap { max-width: 1720px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 84px; padding-block: 12px; }
 		.brand { display: flex; align-items: center; text-decoration: none; color: var(--text); }
 		.brand span { font: 500 27px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
@@ -311,6 +317,89 @@
 		}
 		.country { font-weight: 600; color: var(--text); }
 		.with-flag { display: inline-flex; align-items: center; gap: 6px; }
+
+		/* ---------- Historial (apartado #historial) ---------- */
+		#hist .lede { margin: -8px 0 0; color: var(--text-muted); max-width: 46em; }
+		#hist .sec-head.small h2 { font-size: clamp(24px, 2.6vw, 30px); }
+		#hist .hgrid { display: grid; gap: 44px; }
+		#hist .card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); }
+		#hist .sub { margin: -8px 0 18px; color: var(--text-muted); font-size: 14px; }
+
+		#hist .card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+		/* ---------- Cifras ---------- */
+		#hist .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+		#hist .tile { padding: 20px 22px 18px; display: grid; gap: 4px; align-content: start; }
+		#hist .tile .k { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+		#hist .tile .v { font: 500 48px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+		#hist .tile .v small { font: 500 22px var(--serif); color: var(--text-muted); margin-left: 4px; }
+		#hist .tile .d { font-size: 13px; color: var(--text-muted); }
+		#hist .tile.hero { background: var(--surface); }
+		#hist .sw { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+		@media (max-width: 960px) { #hist .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+		@media (max-width: 480px) { #hist .tile .v { font-size: 40px; } #hist .tile { padding: 16px; } }
+
+		/* ---------- Gráfico ---------- */
+		#hist .chart-card { padding: 18px 22px 14px; }
+		#hist .chart-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 6px; }
+		#hist .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; }
+		#hist .legend span { display: inline-flex; align-items: center; gap: 8px; }
+		#hist .legend i { width: 16px; height: 2px; border-radius: 2px; display: inline-block; }
+		#hist .hmode { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+		#hist .hmode button { border: 0; background: none; padding: 5px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--text-muted); }
+		#hist .hmode button[aria-pressed="true"] { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
+		#hist .plot { position: relative; }
+		#hist .plot svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+		#hist .plot svg:focus-visible { outline-offset: 4px; border-radius: 6px; }
+		#hist .axis text { fill: var(--text-muted); font: 11.5px var(--sans); font-variant-numeric: tabular-nums; }
+		#hist .gridline { stroke: var(--grid); stroke-width: 1; }
+		#hist .baseline { stroke: var(--line); stroke-width: 1; }
+		#hist .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+		#hist .dlabel { font: 500 12.5px var(--sans); fill: var(--text); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+		#hist .cross { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+		#hist .hit { fill: transparent; cursor: crosshair; }
+		#hist .mk { stroke: var(--card); stroke-width: 2; }
+		#hist .tip {
+			position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2; min-width: 170px;
+			background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+			padding: 9px 12px; font-size: 13px; line-height: 1.45;
+		}
+		#hist .tip b { display: block; font: 600 13px var(--sans); margin-bottom: 4px; }
+		#hist .tip .r { display: flex; align-items: center; gap: 8px; }
+		#hist .tip .r span:last-child { margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
+		#hist .tip .r em { font-style: normal; color: var(--text-muted); }
+
+		/* ---------- Tiempo de respuesta ---------- */
+		#hist .bars { padding: 18px 22px; }
+		#hist .bars svg { display: block; width: 100%; height: auto; overflow: visible; }
+		#hist .bars .name { fill: var(--text); font: 13px var(--sans); }
+		#hist .bars .val { fill: var(--text-muted); font: 12px var(--sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+		#hist .bars .mean { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 3; }
+		#hist .bars .meanlbl { fill: var(--text); font: 600 12px var(--sans); }
+		#hist .bar { cursor: default; }
+		#hist .bar:hover rect.fill, #hist .bar:focus rect.fill { opacity: .8; }
+		#hist .bar:focus { outline: none; }
+		#hist .bar:focus-visible rect.hitr { stroke: var(--accent); stroke-width: 2; }
+
+		/* ---------- Tablas ---------- */
+		#hist .table-wrap { overflow-x: auto; }
+		#hist table { width: 100%; border-collapse: collapse; font-size: 14px; }
+		#hist th, #hist td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+		#hist th { font: 600 12px var(--sans); color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+		#hist td.n, #hist th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+		#hist td .muted { color: var(--text-muted); font-size: 12.5px; }
+		#hist tr:last-child td { border-bottom: 0; }
+		#hist .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; white-space: nowrap; }
+		#hist .pill .sw { width: 8px; height: 8px; border-radius: 50%; }
+		#hist details.tbl { margin-top: 10px; }
+		#hist details.tbl summary { cursor: pointer; color: var(--accent); font-size: 14px; width: max-content; }
+		#hist details.tbl .table-wrap { margin-top: 10px; max-height: 420px; overflow-y: auto; }
+		#hist .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+		@media (max-width: 960px) { #hist .two { grid-template-columns: minmax(0, 1fr); } }
+		#hist #hWaiting { max-height: 560px; overflow-y: auto; }
+		#hist #hWaiting thead th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+		#hist .hempty { padding: 22px; color: var(--text-muted); margin: 0; }
+		#hist .hfoot { color: var(--text-muted); font-size: 13px; margin: 10px 2px 0; }
 
 		/* ---------- Mis candidaturas ---------- */
 		.apps { display: grid; gap: 10px; }
@@ -582,7 +671,7 @@
 		<nav class="menu if-on" aria-label="Secciones">
 			<a href="#ofertas" data-page="offers" aria-current="true"><svg class="i"><use href="#i-home" /></svg>Ofertas</a>
 			<a href="#candidaturas" data-page="apps">Candidaturas</a>
-			<a href="historial/">Historial</a>
+			<a href="#historial" data-page="hist">Historial</a>
 			<a href="#ajustes" data-tune>Ajustes</a>
 			<a href="https://github.com/C10N67/aracne/blob/main/reports/latest.md" target="_blank" rel="noopener">Último informe</a>
 		</nav>
@@ -718,10 +807,48 @@
 				<button type="button" data-app="rejected" aria-pressed="false">Rechazadas<span class="c"></span></button>
 				<button type="button" data-app="all" aria-pressed="false">Todas<span class="c"></span></button>
 			</div>
-			<a class="linkbtn" href="historial/">Historial y tiempos de respuesta →</a>
 			<span class="count" id="appCount"></span>
 		</div>
 		<div class="apps" id="appList"></div>
+	</section>
+
+	<!-- Historial: candidaturas y rechazos en el tiempo, y lo que tardan en responder -->
+	<section id="hist" hidden aria-labelledby="histTitle">
+		<div class="sec-head"><h2 id="histTitle">Historial</h2><span class="rule"></span></div>
+		<div class="hgrid">
+		<p class="lede">Las candidaturas que has enviado y los rechazos que te han llegado, día a día, y cuánto tardan las empresas en responder.</p>
+		<p class="empty" id="hEmpty" hidden>Todavía no has enviado ninguna candidatura. Márcalas como enviadas en Ofertas y aparecerán aquí.</p>
+		<div class="hgrid" id="hContent">
+		<section aria-label="Resumen">
+				<div class="tiles" id="hTiles"></div>
+			</section>
+
+			<section aria-labelledby="hHistT">
+				<div class="sec-head small"><h2 id="hHistT">Candidaturas y rechazos</h2><span class="rule"></span></div>
+				<div class="card chart-card">
+					<div class="chart-bar">
+						<div class="legend" id="hLegend"></div>
+						<div class="hmode" role="group" aria-label="Cómo contar">
+							<button type="button" data-mode="cum" aria-pressed="true">Acumulado</button>
+							<button type="button" data-mode="week" aria-pressed="false">Por semana</button>
+						</div>
+					</div>
+					<div class="plot" id="hPlot"></div>
+					<details class="tbl" id="hTable"><summary>Ver como tabla</summary><div class="table-wrap"></div></details>
+				</div>
+			</section>
+
+			<section aria-labelledby="hResp">
+				<div class="sec-head small"><h2 id="hResp">Tiempo de respuesta</h2><span class="rule"></span></div>
+				<p class="sub" id="hRespSub"></p>
+				<div class="two">
+					<div class="card bars" id="hBars"></div>
+					<div class="card table-wrap" id="hWaiting"></div>
+				</div>
+				<p class="hfoot" id="hRespFoot"></p>
+			</section>
+		</div>
+		</div>
 	</section>
 
 	<p class="empty" id="loading">Cargando ofertas…</p>
@@ -797,6 +924,354 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<script>
+/* Apartado Historial: lo dibuja el panel con las filas de ofertas.csv que ya tiene (AracneHist.render) */
+window.AracneHist = (() => {
+	"use strict";
+	const NOT_APPLIED = new Set(["", "no", "n", "-", "0", "false"]);
+	const RESPONSES = { "rechazada": "Rechazo", "rechazado": "Rechazo", "entrevista": "Entrevista",
+		"prueba técnica": "Prueba técnica", "prueba tecnica": "Prueba técnica", "oferta": "Oferta" };
+	const $ = (id) => document.getElementById(id);
+
+	/* ---------- Fechas ---------- */
+	const ISO = /^\d{4}-\d{2}-\d{2}$/;
+	const DAY = 864e5;
+	const toDay = (iso) => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / DAY);
+	const fromDay = (d) => new Date(d * DAY);
+	const todayDay = (() => { const n = new Date(); return Math.round(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / DAY); })();
+	const fmt = (d, opts) => fromDay(d).toLocaleDateString("es-ES", Object.assign({ timeZone: "UTC" }, opts));
+	const short = (d) => fmt(d, { day: "numeric", month: "short" }).replace(".", "");
+	const long = (d) => fmt(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "");
+	const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+	const days = (n) => plural(n, "día", "días");
+	const dec = (x) => x.toLocaleString("es-ES", { maximumFractionDigits: 1 });
+
+	/* ---------- Del CSV a candidaturas ---------- */
+	function build(rows) {
+		const apps = [];
+		for (const o of rows) {
+			const st = (o.estado || "").trim().toLowerCase();
+			const resp = RESPONSES[st] || "";
+			const sent = !NOT_APPLIED.has((o.candidatura || "").trim().toLowerCase());
+			if (!sent && !resp) continue;   // ni enviada ni con respuesta
+			const exactApp = ISO.test(o.fecha_candidatura || "");
+			const appIso = exactApp ? o.fecha_candidatura : (ISO.test(o.encontrada || "") ? o.encontrada : "");
+			let respIso = "";
+			if (resp) {
+				const m = /rechazo\D{0,20}(\d{4}-\d{2}-\d{2})/i.exec(o.notas || "");
+				respIso = ISO.test(o.fecha_respuesta || "") ? o.fecha_respuesta : (m ? m[1] : "");
+			}
+			const app = appIso ? toDay(appIso) : null;
+			const res = respIso ? toDay(respIso) : null;
+			// Días hasta la respuesta: solo con las dos fechas reales y en orden
+			const wait = exactApp && res != null && res >= app ? res - app : null;
+			apps.push({ empresa: (o.empresa || "").trim() || "Sin empresa", puesto: (o.puesto || "").trim(), url: o.url || "",
+				app, exactApp, res, resp, rejected: resp === "Rechazo", wait,
+				// En el gráfico, un rechazo nunca va antes que su candidatura
+				resPlot: res != null && app != null ? Math.max(res, app) : res });
+		}
+		return apps;
+	}
+
+	/* ---------- Cifras ---------- */
+	function median(xs) {
+		const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+		return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+	}
+	function el(tag, attrs, ...kids) {
+		const n = document.createElement(tag);
+		for (const [k, v] of Object.entries(attrs || {})) {
+			if (v == null || v === false) continue;
+			if (k === "class") n.className = v;
+			else if (k === "style") n.style.cssText = v;
+			else n.setAttribute(k, v);
+		}
+		for (const k of kids.flat()) if (k != null && k !== false) n.append(k);
+		return n;
+	}
+	const S = "http://www.w3.org/2000/svg";
+	function sv(tag, attrs, ...kids) {
+		const n = document.createElementNS(S, tag);
+		for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, v);
+		for (const k of kids.flat()) if (k != null) n.append(k);
+		return n;
+	}
+
+	function tiles(apps) {
+		const responded = apps.filter((a) => a.resp);
+		const rejected = apps.filter((a) => a.rejected);
+		const waits = apps.map((a) => a.wait).filter((w) => w != null);
+		const pending = apps.filter((a) => !a.resp);
+		const pendWait = pending.filter((a) => a.app != null).map((a) => todayDay - a.app);
+		const avg = waits.length ? waits.reduce((s, x) => s + x, 0) / waits.length : null;
+		const tile = (k, v, unit, d, sw, cls) => el("div", { class: "card tile" + (cls ? " " + cls : "") },
+			el("span", { class: "k" }, sw ? el("span", { class: "sw", style: `background:var(${sw})` }) : null, k),
+			el("span", { class: "v" }, v, unit ? el("small", {}, unit) : null), el("span", { class: "d" }, d));
+		$("hTiles").replaceChildren(
+			tile("Media de respuesta", avg == null ? "—" : dec(avg), avg == null ? null : (Math.round(avg * 10) === 10 ? "día" : "días"),
+				waits.length ? `mediana ${dec(median(waits))} · de ${plural(waits.length, "respuesta", "respuestas")} con fechas` : "Aún no hay respuestas con fecha", null, "hero"),
+			tile("Candidaturas enviadas", String(apps.length), null,
+				`${plural(responded.length, "con respuesta", "con respuesta")} (${apps.length ? Math.round(100 * responded.length / apps.length) : 0} %)`, "--s-app"),
+			tile("Rechazos", String(rejected.length), null,
+				`${apps.length ? Math.round(100 * rejected.length / apps.length) : 0} % de las candidaturas`
+				+ (responded.length > rejected.length ? ` · ${plural(responded.length - rejected.length, "respuesta positiva", "respuestas positivas")}` : ""), "--s-rej"),
+			tile("Sin respuesta", String(pending.length), null,
+				pendWait.length ? `esperando ${dec(pendWait.reduce((s, x) => s + x, 0) / pendWait.length)} días de media` : "Ninguna pendiente"),
+		);
+		return { avg, waits };
+	}
+
+	/* ---------- Gráfico de líneas: candidaturas y rechazos ---------- */
+	let mode = "cum";
+	function series(apps) {
+		const appDays = apps.map((a) => a.app).filter((d) => d != null);
+		const rejDays = apps.filter((a) => a.rejected).map((a) => a.resPlot).filter((d) => d != null);
+		const start = Math.min(...appDays, ...rejDays) - 1, end = Math.max(todayDay, ...appDays, ...rejDays);
+		const n = end - start + 1;
+		const perDay = (list) => { const c = new Array(n).fill(0); for (const d of list) c[d - start]++; return c; };
+		return { start, end, apps: perDay(appDays), rejs: perDay(rejDays) };
+	}
+	function weekly(s) {
+		// Semanas de lunes a domingo
+		const monday = (d) => d - ((fromDay(d).getUTCDay() + 6) % 7);
+		const first = monday(s.start), out = [];
+		for (let w = first; w <= s.end; w += 7) {
+			let a = 0, r = 0;
+			for (let d = Math.max(w, s.start); d < w + 7 && d <= s.end; d++) { a += s.apps[d - s.start]; r += s.rejs[d - s.start]; }
+			out.push({ d: w, a, r });
+		}
+		return out;
+	}
+	function niceMax(v) {
+		if (v <= 5) return 5;
+		const step = Math.pow(10, Math.floor(Math.log10(v)));
+		for (const m of [1, 2, 2.5, 5, 10]) if (m * step >= v) return m * step;
+		return 10 * step;
+	}
+
+	function drawChart(apps) {
+		const box = $("hPlot");
+		const s = series(apps);
+		const W = Math.max(300, box.clientWidth), narrow = W < 560;
+		const H = narrow ? 260 : 340;
+		const M = { t: 16, r: mode === "cum" ? (narrow ? 92 : 118) : 8, b: 30, l: 34 };
+		const iw = W - M.l - M.r, ih = H - M.t - M.b;
+
+		let pts;   // [{d, a, r, da, dr}] por día (acumulado) o por semana
+		if (mode === "cum") {
+			let ca = 0, cr = 0;
+			pts = s.apps.map((x, i) => ({ d: s.start + i, a: (ca += x), r: (cr += s.rejs[i]), da: x, dr: s.rejs[i] }));
+		} else {
+			pts = weekly(s).map((w) => ({ d: w.d, a: w.a, r: w.r, da: w.a, dr: w.r }));
+		}
+		const x0 = pts[0].d, x1 = pts[pts.length - 1].d;
+		const yMax = niceMax(Math.max(1, ...pts.map((p) => Math.max(p.a, p.r))));
+		// Acumulado: eje de días continuo. Por semana: una banda por semana (barras agrupadas)
+		const band = iw / pts.length;
+		const X = mode === "cum"
+			? (d) => M.l + (x1 === x0 ? iw / 2 : (d - x0) / (x1 - x0) * iw)
+			: (d) => M.l + ((d - x0) / 7 + 0.5) * band;
+		const Y = (v) => M.t + ih - v / yMax * ih;
+
+		const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", tabindex: "0",
+			"aria-label": mode === "cum"
+				? `Candidaturas y rechazos acumulados desde el ${long(s.start)}: ${pts.at(-1).a} candidaturas y ${pts.at(-1).r} rechazos. Usa las flechas para recorrer los días.`
+				: `Candidaturas y rechazos por semana. Usa las flechas para recorrer las semanas.` });
+
+		// Rejilla y ejes
+		const g = sv("g", { class: "axis" });
+		const ticks = 5;
+		for (let i = 0; i <= ticks; i++) {
+			const v = yMax / ticks * i, y = Y(v);
+			if (!Number.isInteger(v)) continue;
+			g.append(sv("line", { class: i ? "gridline" : "baseline", x1: M.l, x2: M.l + iw, y1: y, y2: y }));
+			g.append(sv("text", { x: M.l - 8, y: y + 4, "text-anchor": "end" }, String(v)));
+		}
+		// Eje X: lunes, espaciados para que no se pisen
+		const span = x1 - x0;
+		const every = Math.max(7, Math.ceil(span / Math.max(2, Math.floor(iw / 70)) / 7) * 7);
+		const firstMon = x0 + ((8 - fromDay(x0).getUTCDay()) % 7);
+		for (let d = mode === "week" ? x0 : firstMon; d <= x1; d += mode === "week" ? 7 * Math.ceil(70 / band) : every) {
+			g.append(sv("text", { x: X(d), y: H - 8, "text-anchor": "middle" }, short(d)));
+		}
+		svg.append(g);
+
+		// Líneas (escalonadas en el acumulado: cada candidatura es un salto)
+		const path = (key) => pts.map((p, i) => {
+			if (i === 0) return `M${X(p.d)},${Y(p[key])}`;
+			return mode === "cum" ? `H${X(p.d)}V${Y(p[key])}` : `L${X(p.d)},${Y(p[key])}`;
+		}).join("");
+		const SER = [["a", "--s-app", "Candidaturas"], ["r", "--s-rej", "Rechazos"]];
+		if (mode === "cum") for (const [k, c] of SER) svg.append(sv("path", { class: "series", d: path(k), style: `stroke:var(${c})` }));
+		else {
+			// Dos barras finas por semana, con 2 px de separación y el extremo redondeado
+			const bw = Math.max(6, Math.min(22, band * 0.28)), base = Y(0);
+			for (const p of pts) SER.forEach(([k, c], j) => {
+				if (!p[k]) return;
+				const x = X(p.d) + (j ? 1 : -1 - bw), y = Y(p[k]), r = Math.min(4, bw / 2, base - y);
+				svg.append(sv("path", { d: `M${x},${base}V${y + r}a${r},${r} 0 0 1 ${r},${-r}H${x + bw - r}a${r},${r} 0 0 1 ${r},${r}V${base}Z`, style: `fill:var(${c})` }));
+			});
+		}
+
+		// Etiquetas directas al final de cada línea (separadas si se juntan)
+		const last = pts.at(-1);
+		let ya = Y(last.a), yr = Y(last.r);
+		if (Math.abs(ya - yr) < 16) { const mid = (ya + yr) / 2, up = last.a >= last.r; ya = mid + (up ? -9 : 9); yr = mid + (up ? 9 : -9); }
+		const lbl = (n, w) => `${w} ${n}`;
+		if (mode === "cum") {
+			svg.append(sv("text", { class: "dlabel", x: X(last.d) + 8, y: ya + 4 }, lbl(last.a, "Candidaturas")));
+			svg.append(sv("text", { class: "dlabel", x: X(last.d) + 8, y: yr + 4 }, lbl(last.r, "Rechazos")));
+		}
+
+		// Capa de hover: línea vertical + puntos + tooltip
+		const cross = sv("line", { class: "cross", y1: M.t, y2: M.t + ih, visibility: "hidden" });
+		const dots = SER.map(([, c]) => sv("circle", { class: "mk", r: 5, style: `fill:var(${c})`, visibility: "hidden" }));
+		const hit = sv("rect", { class: "hit", x: M.l, y: 0, width: iw + 8, height: H - M.b + 4 });
+		svg.append(cross, ...dots, hit);
+		const tip = el("div", { class: "tip", hidden: "" });
+		box.replaceChildren(svg, tip);
+
+		let cur = -1;
+		function show(i) {
+			cur = Math.max(0, Math.min(pts.length - 1, i));
+			const p = pts[cur], x = X(p.d);
+			cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+			dots[0].setAttribute("cx", x); dots[0].setAttribute("cy", Y(p.a));
+			dots[1].setAttribute("cx", x); dots[1].setAttribute("cy", Y(p.r));
+			for (const d of dots) d.setAttribute("visibility", mode === "cum" ? "visible" : "hidden");
+			const row = (c, name, v, delta) => el("div", { class: "r" }, el("span", { class: "sw", style: `background:var(${c})` }),
+				el("span", {}, name), el("span", {}, String(v), mode === "cum" && delta ? el("em", {}, ` (+${delta})`) : null));
+			const title = mode === "cum" ? long(p.d) : `Semana del ${short(p.d)}`;
+			tip.replaceChildren(el("b", {}, title), row("--s-app", "Candidaturas", p.a, p.da), row("--s-rej", "Rechazos", p.r, p.dr));
+			tip.hidden = false;
+			const scale = box.clientWidth / W;
+			const tw = tip.offsetWidth, px = x * scale;
+			let left = px + 14;
+			if (left + tw > box.clientWidth) left = px - tw - 14;
+			tip.style.transform = `translate(${Math.max(0, left)}px, ${M.t * scale}px)`;
+		}
+		function hide() { cross.setAttribute("visibility", "hidden"); for (const d of dots) d.setAttribute("visibility", "hidden"); tip.hidden = true; }
+		function nearest(ev) {
+			const r = svg.getBoundingClientRect();
+			const x = (ev.clientX - r.left) / r.width * W;
+			let best = 0;
+			for (let i = 1; i < pts.length; i++) if (Math.abs(X(pts[i].d) - x) < Math.abs(X(pts[best].d) - x)) best = i;
+			return best;
+		}
+		hit.addEventListener("pointermove", (e) => show(nearest(e)));
+		hit.addEventListener("pointerdown", (e) => show(nearest(e)));
+		hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+		svg.addEventListener("keydown", (e) => {
+			if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(cur < 0 ? pts.length - 1 : cur + (e.key === "ArrowRight" ? 1 : -1)); }
+			else if (e.key === "Home") { e.preventDefault(); show(0); }
+			else if (e.key === "End") { e.preventDefault(); show(pts.length - 1); }
+			else if (e.key === "Escape") hide();
+		});
+		svg.addEventListener("blur", hide);
+
+		// Leyenda (siempre: dos series)
+		$("hLegend").replaceChildren(...SER.map(([, c, name]) => el("span", {}, el("i", { style: `background:var(${c})` }), name)));
+
+		// Tabla: solo los días / semanas con movimiento
+		const rowsT = pts.filter((p) => mode === "week" || p.da || p.dr).reverse();
+		$("hTable").querySelector(".table-wrap").replaceChildren(el("table", {},
+			el("thead", {}, el("tr", {}, el("th", {}, mode === "cum" ? "Día" : "Semana"),
+				el("th", { class: "n" }, mode === "cum" ? "Enviadas ese día" : "Candidaturas"),
+				el("th", { class: "n" }, mode === "cum" ? "Rechazos ese día" : "Rechazos"),
+				mode === "cum" ? el("th", { class: "n" }, "Total enviadas") : null,
+				mode === "cum" ? el("th", { class: "n" }, "Total rechazos") : null)),
+			el("tbody", {}, rowsT.map((p) => el("tr", {},
+				el("td", {}, mode === "cum" ? long(p.d) : `Semana del ${short(p.d)}`),
+				el("td", { class: "n" }, String(p.da)), el("td", { class: "n" }, String(p.dr)),
+				mode === "cum" ? el("td", { class: "n" }, String(p.a)) : null,
+				mode === "cum" ? el("td", { class: "n" }, String(p.r)) : null)))));
+	}
+
+	/* ---------- Barras: días hasta la respuesta, por empresa ---------- */
+	function drawBars(apps, avg) {
+		const box = $("hBars");
+		const list = apps.filter((a) => a.wait != null).sort((a, b) => a.wait - b.wait || a.empresa.localeCompare(b.empresa));
+		if (!list.length) { box.replaceChildren(el("p", { class: "hempty" }, "Aún no hay respuestas con fecha de candidatura y de respuesta.")); return; }
+		const W = Math.max(300, box.clientWidth - 44), narrow = W < 480;
+		const nameW = narrow ? 112 : 170, rowH = 28, top = 26;
+		const iw = W - nameW - 52, H = top + list.length * rowH + 4;
+		const max = Math.max(1, ...list.map((a) => a.wait));
+		const X = (v) => nameW + v / max * iw;
+		const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "list", "aria-label": "Días que tardó cada empresa en responder" });
+		const clip = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
+		list.forEach((a, i) => {
+			const y = top + i * rowH;
+			const color = a.rejected ? "--s-rej" : "--ok";
+			const w = Math.max(0, X(a.wait) - nameW);
+			const g = sv("g", { class: "bar", role: "listitem", tabindex: "0",
+				"aria-label": `${a.empresa}: ${a.resp.toLowerCase()} en ${days(a.wait)}` },
+				sv("title", {}, `${a.empresa}${a.puesto ? " · " + a.puesto : ""}\n${a.resp} en ${days(a.wait)} (enviada el ${short(a.app)}, respuesta el ${short(a.res)})`),
+				sv("rect", { class: "hitr", x: 0, y: y + 1, width: W, height: rowH - 2, rx: 6, fill: "transparent" }),
+				sv("text", { class: "name", x: nameW - 10, y: y + rowH / 2 + 4, "text-anchor": "end" }, clip(a.empresa, narrow ? 14 : 22)),
+				// barra fina con el extremo redondeado, anclada a la izquierda; 0 días = un punto
+				w >= 4 ? sv("path", { class: "fill", d: `M${nameW},${y + 8}H${nameW + w - 4}a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H${nameW}Z`, style: `fill:var(${color})` })
+				       : sv("rect", { class: "fill", x: nameW, y: y + 8, width: 4, height: 12, rx: 2, style: `fill:var(${color})` }),
+				sv("text", { class: "val", x: nameW + Math.max(w, 4) + 6, y: y + rowH / 2 + 4 }, a.rejected ? days(a.wait) : `${days(a.wait)} · ${a.resp.toLowerCase()}`));
+			svg.append(g);
+		});
+		if (avg != null) {
+			const x = X(avg);
+			svg.append(sv("line", { class: "mean", x1: x, x2: x, y1: top - 6, y2: H }),
+				sv("text", { class: "meanlbl", x, y: top - 12, "text-anchor": x > W - 80 ? "end" : "middle" }, `media ${dec(avg)} d`));
+		}
+		box.replaceChildren(svg);
+	}
+
+	/* ---------- Tabla: las que siguen sin respuesta ---------- */
+	function drawWaiting(apps) {
+		const list = apps.filter((a) => !a.resp && a.app != null).sort((a, b) => a.app - b.app);
+		if (!list.length) { $("hWaiting").replaceChildren(el("p", { class: "hempty" }, "No tienes candidaturas esperando respuesta.")); return; }
+		$("hWaiting").replaceChildren(el("table", {},
+			el("caption", { style: "text-align:left; padding:14px 12px 4px; font: 500 20px var(--serif)" }, `Esperando respuesta · ${list.length}`),
+			el("thead", {}, el("tr", {}, el("th", {}, "Empresa"), el("th", { class: "n" }, "Enviada"), el("th", { class: "n" }, "Esperando"))),
+			el("tbody", {}, list.map((a) => el("tr", {},
+				el("td", {}, a.url ? el("a", { href: a.url, target: "_blank", rel: "noopener" }, a.empresa) : a.empresa,
+					a.puesto ? el("div", { class: "muted" }, a.puesto) : null),
+				el("td", { class: "n" }, short(a.app), a.exactApp ? null : el("div", { class: "muted" }, "aprox.")),
+				el("td", { class: "n" }, days(todayDay - a.app)))))));
+	}
+
+	/* ---------- Arranque ---------- */
+	let apps = [], stats = null, ready = false;
+	function renderAll() {
+		if (!apps.length || $("hist").hidden) return;
+		drawChart(apps);
+		drawBars(apps, stats.avg);
+	}
+	function render(rows) {
+		apps = build(rows);
+		$("hEmpty").hidden = !!apps.length;
+		$("hContent").hidden = !apps.length;
+		if (!apps.length) return;
+		stats = tiles(apps);
+		const noDates = apps.filter((a) => a.resp && a.wait == null).length;
+		$("hRespSub").textContent = stats.waits.length
+			? `Días entre que enviaste la candidatura y la empresa respondió. De media, ${dec(stats.avg)} días (mediana ${dec(median(stats.waits))}).`
+			: "Días entre que enviaste la candidatura y la empresa respondió.";
+		$("hRespFoot").textContent = noDates
+			? `${plural(noDates, "respuesta no entra", "respuestas no entran")} en la media: no tienen fecha de candidatura o la respuesta es anterior a ella. Las candidaturas sin fecha se cuentan en el gráfico el día en que se encontró la oferta.`
+			: "";
+		drawWaiting(apps);
+		renderAll();
+		if (ready) return;
+		ready = true;
+		const btns = document.querySelectorAll("#hist .hmode button");
+		for (const b of btns) b.addEventListener("click", () => {
+			mode = b.dataset.mode;
+			for (const o of btns) o.setAttribute("aria-pressed", String(o === b));
+			drawChart(apps);
+		});
+		let t;
+		new ResizeObserver(() => { clearTimeout(t); t = setTimeout(renderAll, 120); }).observe($("hPlot"));
+	}
+	return { render };
+})();
+</script>
 <script>
 (() => {
 	"use strict";
@@ -1787,6 +2262,7 @@
 			list.replaceChildren(...visible.map(jobCard));
 		}
 		if (page === "apps") renderApps();
+		if (page === "hist") window.AracneHist.render(rows);
 	}
 
 	/* ---------- Mis candidaturas ---------- */
@@ -1844,23 +2320,25 @@
 	/* ---------- Apartados: Ofertas o Mis candidaturas (según el enlace: #candidaturas) ---------- */
 	let page = "offers";
 	function applyPage() {
-		page = location.hash === "#candidaturas" ? "apps" : "offers";
+		page = { "#candidaturas": "apps", "#historial": "hist" }[location.hash] || "offers";
 		if (!document.body.classList.contains("connected")) return;
 		$("panel").hidden = page !== "offers";
 		$("apps").hidden = page !== "apps";
+		$("hist").hidden = page !== "hist";
 		for (const a of document.querySelectorAll("nav.menu a[data-page]")) {
 			const current = a.dataset.page === page;
 			if (current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
 		}
 		$("q").placeholder = page === "apps" ? "Busca en tus candidaturas…" : "Busca un puesto o empresa…";
 		if (page === "apps") renderApps();
+		if (page === "hist") window.AracneHist.render(rows);
 	}
 	// Alto de la cabecera fija (cambia en el móvil, donde el menú va en dos líneas)
 	new ResizeObserver(([e]) => document.documentElement.style.setProperty("--head-h", `${Math.round(e.target.offsetHeight)}px`))
 		.observe(document.querySelector("header.top"));
 	window.addEventListener("hashchange", () => {
 		applyPage();
-		const target = { "#ofertas": "ofertas", "#candidaturas": "apps" }[location.hash];
+		const target = { "#ofertas": "ofertas", "#candidaturas": "apps", "#historial": "hist" }[location.hash];
 		if (target) $(target).scrollIntoView({ block: "start" });
 		else if (location.hash === "#inicio") window.scrollTo(0, 0);
 	});
@@ -1880,7 +2358,7 @@
 
 	function showConnect(msg) {
 		document.body.classList.remove("connected");
-		$("panel").hidden = true; $("apps").hidden = true; $("loading").hidden = true;
+		$("panel").hidden = true; $("apps").hidden = true; $("hist").hidden = true; $("loading").hidden = true;
 		$("connect").hidden = false;
 		$("connectError").hidden = !msg;
 		$("connectError").textContent = msg || "";
@@ -1993,6 +2471,7 @@
 	});
 	$("searchForm").addEventListener("submit", (e) => {
 		e.preventDefault();
+		if (page === "hist") { history.pushState(null, "", "#ofertas"); applyPage(); }
 		if (page === "apps") {
 			if ($("q").value.trim() && !rows.some((o) => APP_FILTERS[prefs.app](o) && textMatch(o))) prefs.app = "all";
 			renderApps(); openPop("search", false);
