@@ -145,20 +145,22 @@
 		.account .repo { font: 500 14px var(--mono); text-decoration: none; word-break: break-all; }
 		.account .repo:hover { text-decoration: underline; }
 		.account .note { margin-bottom: 10px; }
-		/* Si el menú no cabe en la misma línea, baja a una segunda */
-		@media (max-width: 1259px) {
-			nav.menu { order: 3; width: 100%; margin: 0; }
-			.top-actions { margin-left: auto; }
-		}
+		.hsearch { position: relative; }
+		.hsearch #searchToggle .x, .hsearch.open #searchToggle svg:first-child { display: none; }
+		.hsearch.open #searchToggle .x { display: block; }
 		@media (max-width: 1559px) {
+			/* Se abre en la misma barra, a la izquierda de la lupa, tapando el menú mientras buscas */
 			.hsearch #searchToggle { display: inline-grid; }
 			.hsearch .field {
-				display: none; position: absolute; right: 0; top: calc(100% + 10px); z-index: 30;
-				width: min(440px, calc(100vw - 32px)); padding: 4px 4px 4px 16px; box-shadow: var(--shadow);
+				display: none; position: absolute; z-index: 30; right: calc(100% + 6px); top: 50%; transform: translateY(-50%);
+				width: min(420px, calc(100vw - 32px - 132px - 6px)); height: 40px;
 			}
 			.hsearch.open .field { display: flex; }
-			.hsearch .field .btn { display: inline-flex; }
+			/* el menú va en la misma línea: se oculta mientras buscas para que no asome por detrás */
+			header.top:has(.hsearch.open) nav.menu { visibility: hidden; }
 		}
+		@media (max-width: 860px) { header.top:has(.hsearch.open) nav.menu { visibility: visible; } }
+		@media (max-width: 860px) { .hsearch input { font-size: 16px; } }   /* sin zoom al tocarlo en el móvil */
 
 		.btn {
 			display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
@@ -205,7 +207,6 @@
 		}
 		.linkbtn { border: 0; background: none; padding: 0; cursor: pointer; color: var(--accent); font-size: 14px; }
 		.linkbtn:hover { text-decoration: underline; }
-		a.linkbtn { text-decoration: none; }
 		label.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text-muted); cursor: pointer; }
 		label.chk input { accent-color: var(--ink); }
 		@media (max-width: 960px) {
@@ -240,8 +241,6 @@
 		.sec-head { display: flex; align-items: center; gap: 24px; margin-bottom: 22px; }
 		.sec-head h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 40px)/1 var(--serif); }
 		.sec-head .rule { flex: 1; height: 1px; background: var(--line); }
-		.sec-head .more { display: inline-flex; gap: 8px; align-items: center; border: 0; background: none; cursor: pointer; font: 500 18px var(--serif); color: var(--text); padding: 4px 0; }
-		.sec-head .more:hover { text-decoration: underline; }
 		@media (max-width: 560px) { .sec-head { gap: 14px; } }
 
 		.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 22px; }
@@ -490,6 +489,7 @@
 	<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21V3Z" /></symbol>
 	<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6" /></symbol>
 	<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></symbol>
+	<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
 	<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 21v-5h-5" /></symbol>
 </svg>
 
@@ -500,17 +500,14 @@
 		</a>
 		<nav class="menu if-on" aria-label="Secciones">
 			<a href="#inicio" aria-current="true" aria-label="Inicio" title="Inicio"><svg class="i"><use href="#i-home" /></svg></a>
-			<a href="#ofertas" data-goto="pending">Ofertas</a>
-			<a href="#ofertas" data-goto="applied">Candidaturas</a>
-			<a href="#ofertas" data-scope="intl">Internacional</a>
-			<a href="#ofertas" data-perfil="graduado">Recién graduado</a>
+			<a href="#ofertas">Ofertas</a>
 			<a href="historial/">Historial</a>
 			<a href="#ajustes" data-tune>Ajustes</a>
 			<a href="https://github.com/C10N67/aracne/blob/main/reports/latest.md" target="_blank" rel="noopener">Último informe</a>
 		</nav>
 		<div class="top-actions if-on">
 			<form class="hsearch" id="searchForm" role="search">
-				<button class="iconbtn" id="searchToggle" type="button" aria-label="Buscar ofertas" title="Buscar ofertas" aria-expanded="false" aria-controls="searchField"><svg class="i"><use href="#i-search" /></svg></button>
+				<button class="iconbtn" id="searchToggle" type="button" aria-label="Buscar ofertas" title="Buscar ofertas" aria-expanded="false" aria-controls="searchField"><svg class="i"><use href="#i-search" /></svg><svg class="i x"><use href="#i-close" /></svg></button>
 				<div class="field" id="searchField">
 					<svg class="i"><use href="#i-search" /></svg>
 					<input type="search" id="q" placeholder="Busca un puesto o empresa…" aria-label="Buscar ofertas" autocomplete="off" />
@@ -561,7 +558,6 @@
 				<h2>Filtros a tu medida</h2>
 				<p class="if-off">Puntuamos cada oferta según tu perfil para que encuentres exactamente lo que buscas.</p>
 				<p class="if-on" id="featOffers"></p>
-				<div class="row if-on"><button class="linkbtn" type="button" data-tune>Ajustar pesos y palabras obligatorias →</button></div>
 			</div>
 		</div>
 		<div class="feat">
@@ -570,7 +566,6 @@
 				<h2>Sigue tus candidaturas</h2>
 				<p class="if-off">No pierdas de vista las oportunidades a las que te has presentado.</p>
 				<p class="if-on" id="featApplied"></p>
-				<div class="row if-on"><a class="linkbtn" href="historial/">Ver el historial y lo que tardan en responder →</a></div>
 			</div>
 		</div>
 	</div>
@@ -602,7 +597,6 @@
 		<div class="sec-head" id="ofertas">
 			<h2 id="listTitle">Ofertas pendientes</h2>
 			<span class="rule"></span>
-			<button class="more" id="seeAll" type="button">Ver todas <svg class="i"><use href="#i-arrow" /></svg></button>
 		</div>
 
 		<div class="profiles">
@@ -1500,7 +1494,6 @@
 			prefs.scope === "intl" ? (prefs.country ? ` · ${flag(prefs.country)} ${countryNames()[prefs.country] || prefs.country}` : " en el extranjero")
 				: prefs.scope === "es" ? " en España" : "");
 		$("ofertas").dataset.perfil = prefs.perfil;
-		$("seeAll").hidden = prefs.view === "all";
 		const maxDate = rows.reduce((m, o) => (o.encontrada > m ? o.encontrada : m), "");
 		$("stamp").textContent = maxDate ? `· datos hasta ${maxDate}` : "";
 	}
@@ -1743,6 +1736,8 @@
 		if (which === "search") {
 			$("searchForm").classList.toggle("open", open);
 			$("searchToggle").setAttribute("aria-expanded", String(open));
+			$("searchToggle").setAttribute("aria-label", open ? "Cerrar la búsqueda" : "Buscar ofertas");
+			$("searchToggle").title = open ? "Cerrar la búsqueda" : "Buscar ofertas";
 			if (open) $("q").focus();
 		} else {
 			$("accountMenu").hidden = !open;
@@ -1781,29 +1776,19 @@
 		const b = e.target.closest("button[data-view]");
 		if (b) setView(b.dataset.view);
 	});
-	$("seeAll").addEventListener("click", () => setView("all"));
 	function setScope(sc) { prefs.scope = sc; prefs.perfil = "especializada"; savePrefs(); renderSources(); render(); }
 	function setPerfil(pf) { prefs.perfil = pf; savePrefs(); renderSources(); render(); }
 	$("profileSeg").addEventListener("click", (e) => {
 		const b = e.target.closest("button[data-perfil]");
 		if (b) setPerfil(b.dataset.perfil);
 	});
-	for (const a of document.querySelectorAll("nav.menu a[data-perfil]")) {
-		a.addEventListener("click", () => setPerfil(a.dataset.perfil));
-	}
 	$("runPerfil").value = prefs.runPerfil;
 	$("runPerfil").addEventListener("change", (e) => { prefs.runPerfil = e.target.value; savePrefs(); renderRun(); });
 	$("scopeSeg").addEventListener("click", (e) => {
 		const b = e.target.closest("button[data-scope]");
 		if (b) setScope(b.dataset.scope);
 	});
-	for (const a of document.querySelectorAll("nav.menu a[data-scope]")) {
-		a.addEventListener("click", () => setScope(a.dataset.scope));
-	}
 	$("country").addEventListener("change", (e) => { prefs.country = e.target.value; savePrefs(); render(); });
-	for (const a of document.querySelectorAll("nav.menu a[data-goto]")) {
-		a.addEventListener("click", () => setView(a.dataset.goto));
-	}
 	$("searchForm").addEventListener("submit", (e) => {
 		e.preventDefault();
 		if ($("q").value.trim() && prefs.view !== "all" && !rows.some(matches)) setView("all");
