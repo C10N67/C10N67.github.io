@@ -145,16 +145,17 @@
 		.crawl { flex: none; }
 		.splitbtn {
 			position: relative; display: flex; height: 40px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
-			box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+			box-shadow: 0 4px 10px -6px color-mix(in srgb, var(--accent) 80%, transparent);
 		}
 		.splitbtn button { display: grid; place-items: center; height: 40px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 		.splitbtn button:hover, .splitbtn button[aria-expanded="true"] { background: color-mix(in srgb, var(--on-accent) 14%, transparent); }
 		.splitbtn button:focus-visible { outline-offset: -4px; outline-color: var(--on-accent); }
-		.crawl-go { width: 44px; padding-left: 4px !important; border-radius: 999px 0 0 999px; }
+		.crawl-go { width: 36px; padding-left: 3px !important; border-radius: 999px 0 0 999px; }
 		.crawl-go svg { fill: currentColor; }
-		.crawl-more { width: 28px; padding-right: 4px !important; border-radius: 0 999px 999px 0;
+		.crawl-more { width: 22px; padding-right: 3px !important; border-radius: 0 999px 999px 0;
 			border-left: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent) !important; }
-		.crawl-more svg { width: 15px; height: 15px; stroke-width: 2.2; }
+		.crawl-more svg { width: 13px; height: 13px; stroke-width: 2.2; }
+		.crawl-go svg { width: 16px; height: 16px; }
 		.crawl-go:disabled { cursor: progress; }
 		.crawl.busy .crawl-go svg { animation: blink 1.2s ease-in-out infinite; }
 		@keyframes blink { 50% { opacity: .35; } }
@@ -294,16 +295,28 @@
 		.filters select { border-radius: 999px; padding-inline: 14px; font-size: 14px; }
 		.count { color: var(--text-muted); font-size: 13px; margin-left: auto; }
 		/* Especializada / Recién graduado */
-		.profiles { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: -6px 0 14px; }
+		.profiles { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 		.profiles .seg button { font-size: 18px; }
 		.profiles .hint { font-size: 13px; color: var(--text-muted); }
 		.tune-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; }
 		.tune-profile select { border-radius: 999px; padding-inline: 14px; }
 		/* España / Internacional */
-		.scopes { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: -6px 0 16px; }
-		.scopes .seg button { font-size: 17.5px; }
-		.scopes .hint { font-size: 13px; color: var(--text-muted); }
+		.segrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -6px 0 14px; }
+		.segrow .profiles { margin: 0; }
+		.scopes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-left: auto; }
+		.scopes select { border-radius: 999px; padding-inline: 14px; font-size: 14px; }
+		.scopes .seg button { display: inline-flex; align-items: center; gap: 7px; font-size: 17.5px; min-height: 36px; }
+		/* Sin elegir, solo la bandera (o el globo); elegido, también el nombre y el número */
+		.scopes .seg button[aria-pressed="false"] :is(.name:not(.always), .c) { display: none; }
+		.scopes .seg button[aria-pressed="false"]:has(.flag, svg) { padding-inline: 11px; }
+		.scopes .seg .c { margin-left: -2px; }
+		.flag { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; flex: none; vertical-align: -2px;
+			box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
+		.scopes .seg button svg { width: 18px; height: 18px; }
+		.scope-hint { font-size: 13px; color: var(--text-muted); margin: -6px 0 14px; text-align: right; }
+		@media (max-width: 700px) { .scopes { margin-left: 0; justify-content: flex-start; } .scope-hint { text-align: left; } }
 		.country { font-weight: 600; color: var(--text); }
+		.with-flag { display: inline-flex; align-items: center; gap: 6px; }
 
 		.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 20px; align-items: stretch; }   /* todas las tarjetas de una fila, tan altas como la más alta */
 		.job {
@@ -532,6 +545,7 @@
 	<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21V3Z" /></symbol>
 	<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6" /></symbol>
 	<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></symbol>
+	<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></symbol>
 	<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
 	<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
 	<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 21v-5h-5" /></symbol>
@@ -578,8 +592,8 @@
 					<label class="opt"><span class="lbl">Qué búsqueda</span>
 						<select id="runPerfil" title="Las dos búsquedas van por separado: cada una con sus términos y su apartado">
 							<option value="ambas">Las dos búsquedas</option>
-							<option value="especializada">🎯 Especializada</option>
-							<option value="graduado">🎓 Recién graduado</option>
+							<option value="especializada">Especializada</option>
+							<option value="graduado">Recién graduado</option>
 						</select>
 					</label>
 					<label class="chk" title="Abrir el issue y enviar el email con las ofertas nuevas"><input type="checkbox" id="notify" /> Enviar avisos</label>
@@ -651,23 +665,25 @@
 			<span class="rule"></span>
 		</div>
 
-		<div class="profiles">
-			<div class="seg" role="group" aria-label="Búsqueda" id="profileSeg">
-				<button type="button" data-perfil="especializada" aria-pressed="true" title="Kubernetes, 5G, cloud… (búsqueda especializada)">🎯 Especializada<span class="c"></span></button>
-				<button type="button" data-perfil="graduado" aria-pressed="false" title="Búsqueda generalista para recién graduados en Ingeniería de Tecnologías de Telecomunicación">🎓 Recién graduado<span class="c"></span></button>
+		<div class="segrow">
+			<div class="profiles">
+				<div class="seg" role="group" aria-label="Búsqueda" id="profileSeg">
+					<button type="button" data-perfil="especializada" aria-pressed="true" title="Kubernetes, 5G, cloud… (búsqueda especializada)">Especializada<span class="c"></span></button>
+					<button type="button" data-perfil="graduado" aria-pressed="false" title="Búsqueda generalista para recién graduados en Ingeniería de Tecnologías de Telecomunicación">Recién graduado<span class="c"></span></button>
+				</div>
+				<span class="hint" id="profileHint" hidden>Generalista · Ingeniería de Tecnologías de Telecomunicación · solo España</span>
 			</div>
-			<span class="hint" id="profileHint" hidden>Generalista · Ingeniería de Tecnologías de Telecomunicación · solo España</span>
-		</div>
 
-		<div class="scopes" id="scopes">
-			<div class="seg" role="group" aria-label="Dónde" id="scopeSeg">
-				<button type="button" data-scope="es" aria-pressed="true">🇪🇸 España<span class="c"></span></button>
-				<button type="button" data-scope="intl" aria-pressed="false">🌍 Internacional<span class="c"></span></button>
-				<button type="button" data-scope="all" aria-pressed="false">Todo<span class="c"></span></button>
+			<div class="scopes" id="scopes">
+				<select id="country" aria-label="País" hidden><option value="">Todos los países</option></select>
+				<div class="seg" role="group" aria-label="Dónde" id="scopeSeg">
+					<button type="button" data-scope="es" aria-pressed="true" data-name="España"><img class="flag" src="flags/es.svg" alt="" width="20" height="15" /><span class="name">España</span><span class="c"></span></button>
+					<button type="button" data-scope="intl" aria-pressed="false" data-name="Internacional"><svg class="i"><use href="#i-globe" /></svg><span class="name">Internacional</span><span class="c"></span></button>
+					<button type="button" data-scope="all" aria-pressed="false" data-name="Todo"><span class="name always">Todo</span><span class="c"></span></button>
+				</div>
 			</div>
-			<select id="country" aria-label="País" hidden><option value="">Todos los países</option></select>
-			<span class="hint" id="scopeHint" hidden>Países angloparlantes o donde se trabaja en inglés</span>
 		</div>
+		<p class="hint scope-hint" id="scopeHint" hidden>Países angloparlantes o donde se trabaja en inglés</p>
 
 		<div class="filters">
 			<div class="seg" role="group" aria-label="Estado" id="seg">
@@ -712,8 +728,8 @@
 			<div class="tune-profile">
 				<label>Búsqueda que ajustas:
 					<select id="tProfile" aria-label="Búsqueda que ajustas">
-						<option value="especializada">🎯 Especializada</option>
-						<option value="graduado">🎓 Recién graduado</option>
+						<option value="especializada">Especializada</option>
+						<option value="graduado">Recién graduado</option>
 					</select>
 				</label>
 				<span class="note" id="tProfileNote"></span>
@@ -1450,7 +1466,8 @@
 	// La oferta está en el apartado elegido: su búsqueda y, en la especializada, España / Internacional / país
 	const inScope = (o) => profileOf(o) === prefs.perfil && (isGrad() || prefs.scope === "all" || (prefs.scope === "intl") === isIntl(o));
 	const countryOk = (o) => isGrad() || prefs.scope === "es" || !prefs.country || countryCode(o) === prefs.country;
-	const flag = (code) => /^[A-Z]{2}$/.test(code || "") ? String.fromCodePoint(...[...code].map((c) => 0x1F1A5 + c.charCodeAt(0))) : "";
+	const FLAGS = new Set("ES GB IE US CA AU NZ MT SG ZA NL SE DK FI NO LU EE AE".split(" "));
+	const flagImg = (code) => FLAGS.has(code) ? el("img", { class: "flag", src: `flags/${code.toLowerCase()}.svg`, alt: "", width: 20, height: 15 }) : null;
 	const countryLabel = (o) => (o.pais || "").trim() || countryCode(o) || (isIntl(o) ? "" : "España");
 	const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
 	const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -1544,7 +1561,8 @@
 		for (const btn of $("scopeSeg").querySelectorAll("button")) {
 			btn.setAttribute("aria-pressed", String(btn.dataset.scope === prefs.scope));
 			btn.querySelector(".c").textContent = scopeCounts[btn.dataset.scope];
-			btn.title = "Pendientes de revisar";
+			btn.title = `${btn.dataset.name} · ${scopeCounts[btn.dataset.scope]} pendientes`;
+			btn.setAttribute("aria-label", btn.title);
 		}
 		$("country").hidden = prefs.scope === "es";
 		$("scopeHint").hidden = prefs.scope !== "intl";
@@ -1553,7 +1571,7 @@
 			btn.querySelector(".c").textContent = counts[btn.dataset.view];
 		}
 		$("listTitle").textContent = (VIEW_TITLES[prefs.view] || VIEW_TITLES.all) + (isGrad() ? " · recién graduado" :
-			prefs.scope === "intl" ? (prefs.country ? ` · ${flag(prefs.country)} ${countryNames()[prefs.country] || prefs.country}` : " en el extranjero")
+			prefs.scope === "intl" ? (prefs.country ? ` · ${countryNames()[prefs.country] || prefs.country}` : " en el extranjero")
 				: prefs.scope === "es" ? " en España" : "");
 		$("ofertas").dataset.perfil = prefs.perfil;
 		const maxDate = rows.reduce((m, o) => (o.encontrada > m ? o.encontrada : m), "");
@@ -1571,7 +1589,7 @@
 		const codes = Object.keys(names).sort((a, b) => names[a].localeCompare(names[b], "es"));
 		if (prefs.country && !names[prefs.country]) { prefs.country = ""; savePrefs(); }
 		$("country").replaceChildren(el("option", { value: "" }, "Todos los países"),
-			...codes.map((c) => el("option", { value: c, selected: c === prefs.country }, `${flag(c)} ${names[c]} (${n(c)})`)));
+			...codes.map((c) => el("option", { value: c, selected: c === prefs.country }, `${names[c]} (${n(c)})`)));
 	}
 
 	function renderSources() {
@@ -1619,7 +1637,7 @@
 					el("div", { class: "chips" }, tags.map((t) => el("span", { class: "chip" }, t)))) : null,
 				el("dl", { class: "facts" },
 					fact("Empresa", o.empresa),
-					fact("País", countryLabel(o) ? `${flag(countryCode(o) || "ES")} ${countryLabel(o)}` : ""),
+					fact("País", countryLabel(o) ? el("span", { class: "with-flag" }, flagImg(countryCode(o) || "ES"), countryLabel(o)) : ""),
 					fact("Ubicación", o.ubicacion || (remote ? "Remoto" : "")),
 					fact("Modalidad", remote ? "Remoto" : "Presencial o híbrido"),
 					fact("Salario", o.salario || "No indicado"),
@@ -1697,7 +1715,7 @@
 				el("span", { class: "score" + (pts >= 15 ? " hi" : pts >= 9 ? " mid" : ""), title: "Puntuación según tu perfil" }, o.puntos ? `${pts} pts` : "–")),
 			el("div", { class: "meta" },
 				el("span", { class: "it" }, icon("pin"), isIntl(o)
-					? el("span", {}, el("span", { class: "country", title: "País de la oferta" }, `${flag(countryCode(o))} ${countryLabel(o)}`),
+					? el("span", {}, el("span", { class: "country with-flag", title: "País de la oferta" }, flagImg(countryCode(o)), countryLabel(o)),
 						o.ubicacion ? ` · ${o.ubicacion}` : (remote ? " · Remoto" : ""))
 					: o.ubicacion || (remote ? "Remoto" : "Sin ubicación")),
 				age
