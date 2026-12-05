@@ -318,6 +318,35 @@
 		.country { font-weight: 600; color: var(--text); }
 		.with-flag { display: inline-flex; align-items: center; gap: 6px; }
 
+		/* ---------- Mis candidaturas ---------- */
+		.apps { display: grid; gap: 10px; }
+		.app {
+			--st: var(--text-muted); display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 168px; gap: 8px 18px; align-items: center;
+			background: var(--card); border: 1px solid var(--line-soft); border-left: 4px solid var(--st); border-radius: 14px;
+			padding: 14px 18px 14px 14px; box-shadow: var(--shadow);
+		}
+		.app.s-rejected, .app.s-discarded { box-shadow: none; }
+		.app .logo { width: 44px; height: 44px; font-size: 16px; }
+		.app .logo img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+		.app-main { min-width: 0; display: grid; gap: 3px; }
+		.app h3 { margin: 0; font: 500 20px/1.2 var(--serif); overflow-wrap: anywhere; }
+		.app h3 a { color: var(--text); text-decoration: none; }
+		.app h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+		.app .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 13px; color: var(--text-muted); }
+		.app .sub .status { font-size: 11.5px; padding: 2px 9px 2px 8px; }
+		.app .sub .co { color: var(--text); font-weight: 500; }
+		.app .when { display: grid; gap: 2px; font-size: 13px; color: var(--text-muted); text-align: right; white-space: nowrap; }
+		.app .when b { color: var(--text); font-weight: 600; }
+		.app select { width: 100%; border-radius: 999px; padding: 7px 12px; font-size: 13.5px; }
+		.app .notes { grid-column: 2 / -1; }
+		.app .notes textarea { margin-top: 4px; }
+		#apps .filters .linkbtn { text-decoration: none; }
+		@media (max-width: 760px) {
+			.app { grid-template-columns: 44px minmax(0, 1fr); padding-right: 14px; }
+			.app .when { grid-column: 2; text-align: left; white-space: normal; }
+			.app select { grid-column: 2; width: auto; justify-self: start; }
+		}
+
 		.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 20px; align-items: stretch; }   /* todas las tarjetas de una fila, tan altas como la más alta */
 		.job {
 			display: flex; flex-direction: column; gap: 12px; min-width: 0;
@@ -557,8 +586,9 @@
 			<span>Aracne</span>
 		</a>
 		<nav class="menu if-on" aria-label="Secciones">
-			<a href="#inicio" aria-current="true" aria-label="Inicio" title="Inicio"><svg class="i"><use href="#i-home" /></svg></a>
-			<a href="#ofertas">Ofertas</a>
+			<a href="#inicio" data-page="offers" aria-current="true" aria-label="Inicio" title="Inicio"><svg class="i"><use href="#i-home" /></svg></a>
+			<a href="#ofertas" data-page="offers">Ofertas</a>
+			<a href="#candidaturas" data-page="apps">Candidaturas</a>
 			<a href="historial/">Historial</a>
 			<a href="#ajustes" data-tune>Ajustes</a>
 			<a href="https://github.com/C10N67/aracne/blob/main/reports/latest.md" target="_blank" rel="noopener">Último informe</a>
@@ -688,8 +718,6 @@
 		<div class="filters">
 			<div class="seg" role="group" aria-label="Estado" id="seg">
 				<button type="button" data-view="pending" aria-pressed="true">Pendientes<span class="c"></span></button>
-				<button type="button" data-view="applied" aria-pressed="false">Enviadas<span class="c"></span></button>
-				<button type="button" data-view="rejected" aria-pressed="false">Rechazadas<span class="c"></span></button>
 				<button type="button" data-view="discarded" aria-pressed="false">Descartadas<span class="c"></span></button>
 				<button type="button" data-view="all" aria-pressed="false">Todas<span class="c"></span></button>
 			</div>
@@ -704,6 +732,21 @@
 		</div>
 
 		<div class="list" id="list"></div>
+	</section>
+
+	<!-- Mis candidaturas: apartado propio (botón Candidaturas del menú) -->
+	<section id="apps" hidden aria-labelledby="appsTitle">
+		<div class="sec-head"><h2 id="appsTitle">Mis candidaturas</h2><span class="rule"></span></div>
+		<div class="filters">
+			<div class="seg" role="group" aria-label="Candidaturas" id="appSeg">
+				<button type="button" data-app="open" aria-pressed="true" title="Enviadas y sin rechazo: esperando respuesta, entrevistas, pruebas y ofertas">En curso<span class="c"></span></button>
+				<button type="button" data-app="rejected" aria-pressed="false">Rechazadas<span class="c"></span></button>
+				<button type="button" data-app="all" aria-pressed="false">Todas<span class="c"></span></button>
+			</div>
+			<a class="linkbtn" href="historial/">Historial y tiempos de respuesta →</a>
+			<span class="count" id="appCount"></span>
+		</div>
+		<div class="apps" id="appList"></div>
 	</section>
 
 	<p class="empty" id="loading">Cargando ofertas…</p>
@@ -799,7 +842,7 @@
 		["rechazada", "Rechazada"],
 		["descartada", "No me interesa"],
 	];
-	const VIEW_TITLES = { pending: "Ofertas pendientes", applied: "Tus candidaturas", rejected: "Rechazadas", discarded: "Descartadas", all: "Todas las ofertas" };
+	const VIEW_TITLES = { pending: "Ofertas pendientes", discarded: "Descartadas", all: "Todas las ofertas" };
 	const NOT_APPLIED = new Set(["", "no", "n", "-", "0", "false"]);
 	const RESPONSE_STATES = new Set(["entrevista", "prueba técnica", "oferta", "rechazada"]);
 
@@ -813,8 +856,10 @@
 	let token = store.get(TOKEN_KEY);
 	let header = [], rows = [], sha = null;
 	let canWrite = true;
-	const prefs = Object.assign({ view: "pending", sort: "score", source: "", remote: false, notify: false, scope: "es", country: "", perfil: "especializada", runPerfil: "ambas" },
+	const prefs = Object.assign({ view: "pending", sort: "score", source: "", remote: false, notify: false, app: "open", scope: "es", country: "", perfil: "especializada", runPerfil: "ambas" },
 		(() => { try { return JSON.parse(store.get(PREFS_KEY) || "{}"); } catch { return {}; } })());
+	if (prefs.view === "applied" || prefs.view === "rejected") prefs.view = "pending";   // ahora están en Candidaturas
+	if (!["open", "rejected", "all"].includes(prefs.app)) prefs.app = "open";
 
 	/* ---------- CSV (compatible con el módulo csv de Python) ---------- */
 	function parseCSV(text) {
@@ -1506,11 +1551,12 @@
 		if (!inScope(o)) return false;
 		if (!countryOk(o)) return false;
 		if (prefs.view === "pending" && (applied(o) || discarded(o) || rejected(o))) return false;
-		if (prefs.view === "applied" && (!applied(o) || rejected(o))) return false;
-		if (prefs.view === "rejected" && !rejected(o)) return false;
 		if (prefs.view === "discarded" && (!discarded(o) || rejected(o))) return false;
 		if (prefs.source && !sourcesOf(o).includes(prefs.source)) return false;
 		if (prefs.remote && !(o.remoto || "").trim()) return false;
+		return textMatch(o);
+	}
+	function textMatch(o) {
 		const q = $("q").value.trim().toLowerCase();
 		if (q && !`${o.puesto} ${o.empresa} ${o.ubicacion} ${o.notas} ${o.estado} ${o.resumen || ""} ${o.coincidencias || ""} ${sourceLabel(o.fuente)} ${o.pais || ""}`.toLowerCase().includes(q)) return false;
 		return true;
@@ -1650,6 +1696,34 @@
 		return box;
 	}
 
+	/* Estado de una oferta (desplegable) y sus notas: en las tarjetas y en Mis candidaturas */
+	function stateSelect(o, key) {
+		const st = state(o);
+		return el("select", {
+			"aria-label": "Estado", disabled: !canWrite,
+			onchange: (e) => {
+				const v = e.target.value, was = rejected(o);
+				const moved = page === "offers" && v === "rechazada" && !was ? "Guardado · la tienes en Candidaturas › Rechazadas" : "";
+				// Día en que respondió la empresa (para el historial): se pone con la primera respuesta
+				// y se quita si vuelves a «sin estado» o «no me interesa»
+				const patch = { estado: v };
+				if (RESPONSE_STATES.has(v)) { if (!o.fecha_respuesta) patch.fecha_respuesta = today(); }
+				else if (o.fecha_respuesta) patch.fecha_respuesta = "";
+				if ("fecha_respuesta" in patch && !header.includes("fecha_respuesta")) header.push("fecha_respuesta");
+				save(key, patch, `Estado «${v || "sin estado"}»: ${o.puesto} (${o.empresa || "sin empresa"})`, moved);
+			},
+		}, ...STATES.map(([v, l]) => el("option", { value: v, selected: v === st }, l)),
+			...(st && !STATES.some(([v]) => v === st) ? [el("option", { value: o.estado, selected: true }, o.estado)] : []));
+	}
+	function notesBox(o, key) {
+		if (!o.notas && !canWrite) return null;
+		const notes = el("textarea", { "aria-label": "Notas", placeholder: "Contacto, salario, próximos pasos…", disabled: !canWrite });
+		notes.value = o.notas || "";
+		notes.addEventListener("change", () => save(key, { notas: notes.value.trim() },
+			`Notas: ${o.puesto} (${o.empresa || "sin empresa"})`));
+		return el("details", { class: "notes", open: !!o.notas }, el("summary", {}, o.notas ? "Notas" : "Añadir notas"), notes);
+	}
+
 	function jobCard(o) {
 		const key = keyOf(o);
 		const pts = parseFloat(o.puntos) || 0;
@@ -1663,32 +1737,13 @@
 				const now = !applied(o);
 				save(key, now ? { candidatura: "sí", fecha_candidatura: o.fecha_candidatura || today() }
 				              : { candidatura: "", fecha_candidatura: "" },
-					`${now ? "Candidatura enviada" : "Candidatura desmarcada"}: ${o.puesto} (${o.empresa || "sin empresa"})`);
+					`${now ? "Candidatura enviada" : "Candidatura desmarcada"}: ${o.puesto} (${o.empresa || "sin empresa"})`,
+					now ? "Guardado · la tienes en Candidaturas" : "");
 			},
 		}, isApplied ? "✓ Candidatura enviada" : "Marcar como enviada");
 
-		const stateSel = el("select", {
-			"aria-label": "Estado", disabled: !canWrite,
-			onchange: (e) => {
-				const v = e.target.value, was = rejected(o);
-				const moved = v === "rechazada" && !was && prefs.view !== "rejected" && prefs.view !== "all"
-					? "Guardado · la oferta pasa a Rechazadas"
-					: was && v !== "rechazada" && prefs.view === "rejected" ? "Guardado · la oferta sale de Rechazadas" : "";
-				// Día en que respondió la empresa (para el historial): se pone con la primera respuesta
-				// y se quita si vuelves a «sin estado» o «no me interesa»
-				const patch = { estado: v };
-				if (RESPONSE_STATES.has(v)) { if (!o.fecha_respuesta) patch.fecha_respuesta = today(); }
-				else if (o.fecha_respuesta) patch.fecha_respuesta = "";
-				if ("fecha_respuesta" in patch && !header.includes("fecha_respuesta")) header.push("fecha_respuesta");
-				save(key, patch, `Estado «${v || "sin estado"}»: ${o.puesto} (${o.empresa || "sin empresa"})`, moved);
-			},
-		}, ...STATES.map(([v, l]) => el("option", { value: v, selected: v === st }, l)),
-			...(st && !STATES.some(([v]) => v === st) ? [el("option", { value: o.estado, selected: true }, o.estado)] : []));
-
-		const notes = el("textarea", { "aria-label": "Notas", placeholder: "Contacto, salario, próximos pasos…", disabled: !canWrite });
-		notes.value = o.notas || "";
-		notes.addEventListener("change", () => save(key, { notas: notes.value.trim() },
-			`Notas: ${o.puesto} (${o.empresa || "sin empresa"})`));
+		const stateSel = stateSelect(o, key);
+		const notes = notesBox(o, key);
 
 		const remote = (o.remoto || "").trim();
 		const chips = [
@@ -1739,7 +1794,7 @@
 			el("div", { class: "side" },
 				applyBtn,
 				stateSel),
-			(o.notas || canWrite) ? el("details", { class: "notes", open: !!o.notas }, el("summary", {}, o.notas ? "Notas" : "Añadir notas"), notes) : null,
+			notes,
 		);
 	}
 
@@ -1764,7 +1819,81 @@
 		} else {
 			list.replaceChildren(...visible.map(jobCard));
 		}
+		if (page === "apps") renderApps();
 	}
+
+	/* ---------- Mis candidaturas ---------- */
+	const isApp = (o) => applied(o) || rejected(o) || RESPONSE_STATES.has(state(o));
+	const APP_FILTERS = {
+		open: (o) => isApp(o) && !rejected(o) && !discarded(o),
+		rejected: (o) => isApp(o) && rejected(o),
+		all: isApp,
+	};
+	const APP_ORDER = { oferta: 0, "prueba técnica": 1, "prueba tecnica": 1, entrevista: 2 };
+	const shortDay = (iso) => /^\d{4}-\d{2}-\d{2}$/.test(iso || "")
+		? new Date(iso + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" }).replace(".", "") : "";
+	const daysBetween = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
+	const nDays = (n) => `${n} ${n === 1 ? "día" : "días"}`;
+	function appRow(o) {
+		const key = keyOf(o);
+		const [sKey, sLabel] = status(o);
+		const sent = o.fecha_candidatura, resp = o.fecha_respuesta;
+		const when = [];
+		if (sent) when.push(el("span", {}, "Enviada el ", el("b", {}, shortDay(sent))));
+		else when.push(el("span", {}, applied(o) ? "Enviada" : "Sin fecha de envío"));
+		if (resp) when.push(el("span", {}, `Respuesta el ${shortDay(resp)}` + (sent && resp >= sent ? ` · ${nDays(daysBetween(sent, resp))}` : "")));
+		else if (sent && !rejected(o) && !discarded(o)) when.push(el("span", {}, `Esperando ${nDays(daysBetween(sent, today()))}`));
+		const remote = (o.remoto || "").trim();
+		return el("article", { class: `app s-${sKey}` },
+			logoBadge(o),
+			el("div", { class: "app-main" },
+				el("h3", {}, el("a", { href: safeUrl(o.url_original || o.url), target: "_blank", rel: "noopener noreferrer" }, o.puesto || "(sin título)")),
+				el("div", { class: "sub" },
+					el("span", { class: "status" }, sLabel),
+					o.empresa ? el("span", { class: "co" }, o.empresa) : null,
+					isIntl(o) ? el("span", { class: "with-flag" }, flagImg(countryCode(o)), countryLabel(o)) : null,
+					o.ubicacion ? el("span", {}, o.ubicacion) : remote ? el("span", {}, "Remoto") : null)),
+			el("div", { class: "when" }, when),
+			stateSelect(o, key),
+			notesBox(o, key));
+	}
+	function renderApps() {
+		const all = rows.filter(isApp);
+		for (const btn of $("appSeg").querySelectorAll("button")) {
+			btn.setAttribute("aria-pressed", String(btn.dataset.app === prefs.app));
+			btn.querySelector(".c").textContent = all.filter(APP_FILTERS[btn.dataset.app]).length;
+		}
+		const sentDesc = (a, b) => (b.fecha_candidatura || b.encontrada || "").localeCompare(a.fecha_candidatura || a.encontrada || "");
+		const list = rows.filter((o) => APP_FILTERS[prefs.app](o) && textMatch(o)).sort(prefs.app === "rejected"
+			? (a, b) => (b.fecha_respuesta || "").localeCompare(a.fecha_respuesta || "") || sentDesc(a, b)
+			: (a, b) => (APP_ORDER[state(a)] ?? 9) - (APP_ORDER[state(b)] ?? 9) || sentDesc(a, b));
+		$("appCount").textContent = `${list.length} de ${all.length}`;
+		$("appList").replaceChildren(...(list.length ? list.map(appRow) : [el("p", { class: "empty" },
+			!all.length ? "Todavía no has enviado ninguna candidatura. Márcalas como enviadas en Ofertas y aparecerán aquí."
+				: $("q").value.trim() ? "Ninguna candidatura coincide con la búsqueda."
+				: prefs.app === "open" ? "No tienes candidaturas en curso." : "No hay candidaturas aquí.")]));
+	}
+
+	/* ---------- Apartados: Ofertas o Mis candidaturas (según el enlace: #candidaturas) ---------- */
+	let page = "offers";
+	function applyPage() {
+		page = location.hash === "#candidaturas" ? "apps" : "offers";
+		if (!document.body.classList.contains("connected")) return;
+		$("panel").hidden = page !== "offers";
+		$("apps").hidden = page !== "apps";
+		for (const a of document.querySelectorAll("nav.menu a[data-page]")) {
+			const current = page === "apps" ? a.dataset.page === "apps" : a.getAttribute("href") === "#inicio";
+			if (current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+		}
+		$("q").placeholder = page === "apps" ? "Busca en tus candidaturas…" : "Busca un puesto o empresa…";
+		if (page === "apps") renderApps();
+	}
+	window.addEventListener("hashchange", () => {
+		applyPage();
+		const target = { "#ofertas": "ofertas", "#candidaturas": "apps" }[location.hash];
+		if (target) $(target).scrollIntoView({ block: "start" });
+		else if (location.hash === "#inicio") window.scrollTo(0, 0);
+	});
 
 	/* ---------- UI general ---------- */
 	let toastTimer;
@@ -1781,7 +1910,7 @@
 
 	function showConnect(msg) {
 		document.body.classList.remove("connected");
-		$("panel").hidden = true; $("loading").hidden = true;
+		$("panel").hidden = true; $("apps").hidden = true; $("loading").hidden = true;
 		$("connect").hidden = false;
 		$("connectError").hidden = !msg;
 		$("connectError").textContent = msg || "";
@@ -1795,8 +1924,9 @@
 			return showConnect(e.message);
 		}
 		document.body.classList.add("connected");
-		$("loading").hidden = true; $("panel").hidden = false;
+		$("loading").hidden = true;
 		renderSources();
+		applyPage();
 		render();
 		pollRun();
 		loadMaxAge();
@@ -1876,8 +2006,17 @@
 		if (b) setScope(b.dataset.scope);
 	});
 	$("country").addEventListener("change", (e) => { prefs.country = e.target.value; savePrefs(); render(); });
+	$("appSeg").addEventListener("click", (e) => {
+		const b = e.target.closest("button[data-app]");
+		if (b) { prefs.app = b.dataset.app; savePrefs(); renderApps(); }
+	});
 	$("searchForm").addEventListener("submit", (e) => {
 		e.preventDefault();
+		if (page === "apps") {
+			if ($("q").value.trim() && !rows.some((o) => APP_FILTERS[prefs.app](o) && textMatch(o))) prefs.app = "all";
+			renderApps(); openPop("search", false);
+			return $("apps").scrollIntoView({ block: "start" });
+		}
 		if ($("q").value.trim() && prefs.view !== "all" && !rows.some(matches)) setView("all");
 		else render();
 		openPop("search", false);
