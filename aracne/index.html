@@ -327,9 +327,14 @@
 		/* Fila de filtros: estados a la izquierda, iconos a la derecha y el contador debajo */
 		#panel .filters .tools { margin-left: auto; }
 		@media (max-width: 700px) { #panel .filters .tools { margin-left: 0; } }
-		/* Contador de ofertas: al final de la lista */
-		.list-foot { margin: 22px 0 0; text-align: right; }
-		@media (max-width: 700px) { .list-foot { text-align: left; } }
+		/* Contador de ofertas: fijo en la esquina de abajo a la derecha, junto a la barra de scroll */
+		.list-foot {
+			position: fixed; right: 14px; bottom: 14px; z-index: 30; margin: 0; max-width: calc(100vw - 28px);
+			padding: 6px 12px; border-radius: 999px; font-size: 12px; text-align: right;
+			background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line-soft);
+			-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--shadow);
+		}
+		@media (max-width: 700px) { .list-foot #stamp { display: none; } }
 		#profileSeg .c { font: 11.5px var(--mono); margin-left: 8px; opacity: .75; }
 		/* Ordenar, fuente y solo remoto: iconos junto a la bandera */
 		.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; margin-left: auto; }
