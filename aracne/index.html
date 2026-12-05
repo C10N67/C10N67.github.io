@@ -291,6 +291,7 @@
 		/* Especializada / Recién graduado */
 		/* Especializada / Recién graduado: en la cabecera, plegado hasta que lo abres */
 		.pick { position: relative; margin-left: -10px; }
+		.pick.off { visibility: hidden; }
 		.pick-btn {
 			display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
 			border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text);
@@ -2409,7 +2410,9 @@ window.AracneHist = (() => {
 		$("panel").hidden = page !== "offers";
 		$("apps").hidden = page !== "apps";
 		$("hist").hidden = page !== "hist";
-		$("profilePick").hidden = page !== "offers";   // solo filtra las ofertas
+		// Solo filtra las ofertas: en los demás apartados se oculta, pero guarda su sitio para que la barra no se mueva
+		$("profilePick").classList.toggle("off", page !== "offers");
+		$("profilePick").inert = page !== "offers";
 		for (const a of document.querySelectorAll("nav.menu a[data-page]")) {
 			const current = a.dataset.page === page;
 			if (current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
