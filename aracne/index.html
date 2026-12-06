@@ -493,10 +493,14 @@
 		   lista de espera no crece con sus filas: se desplaza por dentro) */
 		#hist .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 		#hist .two > .card { min-height: 380px; }
-		#hist #hWaiting { contain: size; overflow-y: auto; }
+		/* La lista se desplaza dentro de la tarjeta, con la barra separada del borde para que no
+		   se salga por las esquinas redondeadas */
+		#hist .hwait { contain: size; overflow: hidden; padding: 10px 5px 10px 0; display: flex; flex-direction: column; }
+		#hist .hwait #hWaiting { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 		@media (max-width: 960px) {
 			#hist .two { grid-template-columns: minmax(0, 1fr); }
-			#hist #hWaiting { contain: none; max-height: 560px; }
+			#hist .hwait { contain: none; }
+			#hist .hwait #hWaiting { max-height: 540px; }
 		}
 		#hist #hWaiting, #hist details.tbl .table-wrap {
 			scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent;
@@ -973,7 +977,7 @@
 				<p class="sub" id="hRespSub"></p>
 				<div class="two">
 					<div class="card bars" id="hBars"></div>
-					<div class="card table-wrap" id="hWaiting"></div>
+					<div class="card hwait"><div class="table-wrap" id="hWaiting"></div></div>
 				</div>
 				<p class="hfoot" id="hRespFoot"></p>
 			</section>
