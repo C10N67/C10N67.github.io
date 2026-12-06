@@ -159,9 +159,13 @@
 		/* Buscador: en pantallas anchas, siempre a la vista; en las demás, una lupa que lo despliega */
 		.hsearch .field {
 			display: flex; align-items: center; gap: 2px; width: 270px; padding: 0 4px 0 14px;
-			background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+			/* casi del color de la cabecera, con un borde muy suave: se funde con el fondo */
+			background: color-mix(in srgb, var(--text) 4%, var(--bg));
+			border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: 999px;
+			transition: border-color .15s, background-color .15s;
 		}
-		.hsearch .field:focus-within { border-color: var(--text-muted); }
+		.hsearch .field:hover { border-color: color-mix(in srgb, var(--text) 18%, transparent); }
+		.hsearch .field:focus-within { border-color: color-mix(in srgb, var(--text) 32%, transparent); background: color-mix(in srgb, var(--text) 6%, var(--bg)); }
 		.hsearch .field > svg { width: 16px; height: 16px; color: var(--text-muted); }
 		.hsearch input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; padding: 9px 8px; font-size: 14.5px; }
 		.hsearch input::placeholder { color: var(--text-muted); }
