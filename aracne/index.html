@@ -137,14 +137,15 @@
 		.brand { display: flex; align-items: center; text-decoration: none; color: var(--text); }
 		.brand span { font: 500 27px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
 		.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-		nav.menu { display: flex; align-items: center; gap: 4px 22px; margin-inline: auto; }
+		nav.menu { display: flex; align-items: center; gap: 4px 4px; margin-inline: auto; }
 		nav.menu a {
 			display: inline-flex; align-items: center; gap: 6px; padding: 10px 2px 8px;
 			font: 500 18.5px var(--serif); color: var(--text); text-decoration: none;
 			border-bottom: 1.5px solid transparent;
 		}
 		nav.menu a:hover { border-bottom-color: var(--line); }
-		nav.menu a[aria-current="true"] { border-bottom-color: var(--text); padding-inline: 12px; }
+		nav.menu a { padding-inline: 10px; }   /* todos igual de anchos: el menú no se mueve al cambiar de apartado */
+		nav.menu a[aria-current="true"] { border-bottom-color: var(--text); }
 		.top-actions { position: relative; display: flex; gap: 6px; align-items: center; }
 		.iconbtn {
 			display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; cursor: pointer;
@@ -248,7 +249,7 @@
 			header.top .wrap { min-height: 0; gap: 6px 12px; }
 			.brand span { font-size: 22px; }
 			.top-actions { margin-left: auto; }
-			nav.menu { order: 3; width: 100%; margin: 0; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+			nav.menu { order: 3; width: 100%; margin: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 			nav.menu a { font-size: 17px; flex: none; }
 			header.top .pick-btn { font-size: 15.5px; padding: 5px 10px 5px 12px; }
 		}
@@ -290,10 +291,12 @@
 		.error { color: var(--bad); background: var(--bad-soft); border-radius: 10px; padding: 9px 13px; margin: 0; }
 
 		/* ---------- Ofertas ---------- */
-		.sec-head { display: flex; align-items: center; gap: 24px; margin-bottom: 22px; }
-		.sec-head h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 40px)/1 var(--serif); }
-		.sec-head .rule { flex: 1; height: 1px; background: var(--line); }
-		@media (max-width: 560px) { .sec-head { gap: 14px; } }
+		/* Título de cada apartado: mismo tamaño y letra en todos, con la línea debajo a lo ancho
+		   (así no cambia de sitio al pasar de un apartado a otro) */
+		.sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+		.sec-head h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 40px)/1.1 var(--serif); }
+		.sec-head .rule { height: 1px; background: var(--line); }
+		@media (max-width: 560px) { .sec-head h2 { font-size: clamp(24px, 7vw, 32px); } }
 
 		.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 22px; }
 		.seg { display: inline-flex; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 3px; }
@@ -2455,8 +2458,8 @@ window.AracneHist = (() => {
 	window.addEventListener("hashchange", () => {
 		applyPage();
 		const target = { "#ofertas": "ofertas", "#candidaturas": "apps", "#historial": "hist" }[location.hash];
-		if (target) $(target).scrollIntoView({ block: "start" });
-		else if (location.hash === "#inicio") $("scroller").scrollTo({ top: 0 });
+		// Cada apartado empieza arriba del todo, sin animación (para que no dé saltos al cambiar)
+		if (target || location.hash === "#inicio") $("scroller").scrollTo({ top: 0, behavior: "instant" });
 	});
 
 	/* ---------- UI general ---------- */
