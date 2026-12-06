@@ -3,20 +3,20 @@
    ========================================================================== */
 
 :root {
-	/* Gama de Aracne: sepia oscuro de noche, crema de día; acentos marrón, ámbar y oliva */
-	--bg: #1a1c21;        /* fondo: un toque azul grisáceo bajo la gama de Aracne */
-	--bg-alt: #202329;
-	--surface: rgba(36, 31, 27, 0.82);
-	--surface-2: rgba(42, 36, 32, 0.88);
-	--border: rgba(110, 90, 74, 0.45);
-	--veil: rgba(21, 23, 29, 0.74);
+	/* Los mismos colores que Aracne: sepia oscuro de noche, crema de día; acentos marrón, ámbar y oliva */
+	--bg: #1b1714;
+	--bg-alt: #221d19;
+	--surface: rgba(42, 36, 32, 0.88);     /* --card de Aracne (#2a2420), con un poco de transparencia */
+	--surface-2: rgba(47, 40, 35, 0.92);   /* #2f2823 */
+	--border: #3d342d;                     /* --line */
+	--veil: rgba(27, 23, 20, 0.80);        /* el fondo de Aracne sobre la foto */
 	--text: #efe6dc;
 	--text-muted: #b3a597;
 	--accent: #d8a77f;
 	--accent-2: #e0b06a;
 	--ok: #9cc183;
 	--accent-soft: rgba(216, 167, 127, 0.12);
-	--shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+	--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -18px rgba(0, 0, 0, 0.7);
 
 	--radius: 14px;
 	--maxw: 1120px;
@@ -26,19 +26,19 @@
 
 @media (prefers-color-scheme: light) {
 	:root {
-		--bg: #eceef1;
-		--bg-alt: #e2e5e9;
-		--surface: rgba(253, 251, 248, 0.86);
-		--surface-2: rgba(237, 229, 219, 0.9);
-		--border: rgba(221, 210, 197, 0.9);
-		--veil: rgba(236, 238, 241, 0.86);
+		--bg: #f5efe8;
+		--bg-alt: #ede5db;
+		--surface: rgba(253, 251, 248, 0.9);   /* #fdfbf8 */
+		--surface-2: rgba(231, 221, 210, 0.92); /* #e7ddd2 */
+		--border: #ddd2c5;
+		--veil: rgba(245, 239, 232, 0.88);
 		--text: #2b2421;
 		--text-muted: #6d6058;
 		--accent: #8a5a3c;
 		--accent-2: #a06a24;
 		--ok: #5d7a46;
 		--accent-soft: rgba(138, 90, 60, 0.1);
-		--shadow: 0 10px 30px -14px rgba(60, 40, 25, 0.25);
+		--shadow: 0 1px 2px rgba(60, 40, 25, 0.05), 0 12px 28px -18px rgba(60, 40, 25, 0.35);
 	}
 }
 
@@ -72,7 +72,7 @@ body::after { content: ""; position: fixed; pointer-events: none; }
 body::before {
 	inset: -24px; z-index: -3;
 	background: url("../images/space-bg.jpg") center / cover no-repeat;
-	filter: blur(3px) sepia(.2) saturate(.55);   /* la foto del espacio, apagada: gris azulado bajo el velo */
+	filter: blur(3px) sepia(.6) saturate(.45);   /* la foto del espacio, apagada y en sepia: el tono de Aracne bajo el velo */
 }
 body::after {
 	inset: 0; z-index: -2;
