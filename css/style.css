@@ -373,7 +373,6 @@ svg.filled { fill: currentColor; stroke: none; }
 .chip-pop-title { margin: 0 0 8px; font: 600 0.72rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
 .chip-pop ul { display: grid; gap: 6px; }
 .chip-pop a { display: flex; align-items: center; gap: 8px; color: var(--text); }
-.chip-pop a::before { content: "→"; color: var(--accent); }
 .chip-pop a:hover { color: var(--accent); text-decoration: none; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(4px); } }
 
@@ -537,9 +536,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2)
 .card:has(.card-stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card:has(.card-stretch):hover h3 { color: var(--accent); }
 .card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 600; font-size: 0.92rem; }
-.card-link::after { content: "→"; transition: transform .15s; }
 .card-link:hover { text-decoration: none; }
-.card-link:hover::after { transform: translateX(3px); }
 
 .case-hero { padding-top: 72px; padding-bottom: 24px; }
 .case-hero .prompt .crumb { color: var(--accent); }
