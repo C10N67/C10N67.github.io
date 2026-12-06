@@ -84,9 +84,8 @@
 
 		*, *::before, *::after { box-sizing: border-box; }
 		html, body { margin: 0; }
-		html { scroll-behavior: smooth; }
-		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 		body {
+			height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
 			background: var(--bg);
 			color: var(--text);
 			font: 15px/1.55 var(--sans);
@@ -95,6 +94,21 @@
 		}
 		a { color: var(--accent); }
 		[hidden] { display: none !important; }
+		/* Zona con scroll (todo menos la cabecera) y su barra, con los colores de la página */
+		header.top { flex: none; }
+		.scroller {
+			flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth;
+			scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent;
+		}
+		.scroller:focus { outline: none; }
+		@media (prefers-reduced-motion: reduce) { .scroller { scroll-behavior: auto; } }
+		.scroller::-webkit-scrollbar { width: 10px; }
+		.scroller::-webkit-scrollbar-track { background: transparent; }
+		.scroller::-webkit-scrollbar-thumb {
+			background: color-mix(in srgb, var(--text) 30%, transparent); background-clip: padding-box;
+			border: 3px solid transparent; border-radius: 999px;
+		}
+		.scroller::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--text) 50%, transparent); }
 		button, input, select, textarea { font: inherit; color: inherit; }
 		:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 		svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -118,7 +132,7 @@
 			-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 		}
 		/* Al saltar a un apartado, que no quede debajo de la cabecera */
-		#ofertas, #apps, #hist { scroll-margin-top: calc(var(--head-h, 90px) + 16px); }
+		#ofertas, #apps, #hist { scroll-margin-top: 16px; }
 		header.top .wrap { max-width: 1720px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 84px; padding-block: 12px; }
 		.brand { display: flex; align-items: center; text-decoration: none; color: var(--text); }
 		.brand span { font: 500 27px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
@@ -339,7 +353,7 @@
 		@media (max-width: 700px) { #panel .filters .tools { margin-left: 0; } }
 		/* Contador de ofertas: en vertical, sin fondo, en el borde derecho junto a la barra de scroll */
 		.list-foot {
-			position: fixed; right: 2px; bottom: 16px; z-index: 30; margin: 0; padding: 4px 0;
+			position: fixed; right: 13px; bottom: 16px; z-index: 30; margin: 0; padding: 4px 0;
 			writing-mode: vertical-rl; transform: rotate(180deg);   /* se lee de abajo arriba */
 			max-height: calc(100vh - var(--head-h, 90px) - 32px); overflow: hidden; white-space: nowrap;
 			font-size: 11.5px; line-height: 1.2; color: var(--text-muted); text-align: left;
@@ -820,6 +834,8 @@
 	</div>
 </header>
 
+<!-- Todo lo que hay bajo la cabecera se desplaza aquí: la barra de scroll empieza debajo de ella -->
+<div class="scroller" id="scroller" tabindex="-1">
 <h1 class="sr-only">Aracne · Panel de candidaturas</h1>
 
 <main class="wrap">
@@ -956,6 +972,7 @@
 	<p>Aracne propiedad de la red Astra</p>
 	<small>Datos privados en <a href="https://github.com/C10N67/aracne" target="_blank" rel="noopener">C10N67/aracne</a> · el token solo se guarda en este navegador</small>
 </footer>
+</div>
 
 <dialog class="dlg" id="tune" aria-labelledby="tuneTitle">
 	<form id="tuneForm" novalidate>
@@ -2439,7 +2456,7 @@ window.AracneHist = (() => {
 		applyPage();
 		const target = { "#ofertas": "ofertas", "#candidaturas": "apps", "#historial": "hist" }[location.hash];
 		if (target) $(target).scrollIntoView({ block: "start" });
-		else if (location.hash === "#inicio") window.scrollTo(0, 0);
+		else if (location.hash === "#inicio") $("scroller").scrollTo({ top: 0 });
 	});
 
 	/* ---------- UI general ---------- */
@@ -2472,6 +2489,7 @@ window.AracneHist = (() => {
 		}
 		document.body.classList.add("connected");
 		$("loading").hidden = true;
+		if (document.activeElement === document.body) $("scroller").focus({ preventScroll: true });
 		renderSources();
 		applyPage();
 		render();
