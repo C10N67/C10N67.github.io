@@ -46,24 +46,25 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); }
+html { background: var(--bg); }
 
-/* Barra de scroll con los colores de la web: fina, pista del color del fondo y
-   pulgar con el degradado cian → violeta de los acentos */
-::-webkit-scrollbar { width: 12px; height: 12px; }
-::-webkit-scrollbar-track { background: transparent; }
-html::-webkit-scrollbar-track { background: var(--bg); }
+/* Como en Aracne: solo se desplaza lo que hay bajo la cabecera (la barra de scroll empieza
+   debajo de ella) y la barra es fina, sin carril y del color del texto */
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.site-header { flex: none; }
+.scroller {
+	flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+	scroll-behavior: smooth; scroll-padding-top: 16px;
+	scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent;
+}
+@media (prefers-reduced-motion: reduce) { .scroller { scroll-behavior: auto; } }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
 ::-webkit-scrollbar-thumb {
-	background: linear-gradient(180deg, var(--accent), var(--accent-2)) padding-box;
+	background: color-mix(in srgb, var(--text) 30%, transparent) padding-box;
 	border: 3px solid transparent; border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:horizontal { background: linear-gradient(90deg, var(--accent), var(--accent-2)) padding-box; }
-::-webkit-scrollbar-thumb:hover { border-width: 2px; }
-::-webkit-scrollbar-corner { background: transparent; }
-/* Firefox no admite degradados: pulgar del color de acento sobre el fondo */
-@supports (-moz-appearance: none) {
-	:root { scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg); }
-}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--text) 50%, transparent); }
 
 /* Fondo espacial fijo: la imagen es pequeña, así que se difumina un poco y se cubre con un velo para mantener la legibilidad */
 body::before,
@@ -123,19 +124,25 @@ html[data-lang="en"] [lang="es"] { display: none !important; }
 svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 svg.filled { fill: currentColor; stroke: none; }
 
-/* Header / nav ----------------------------------------------------------- */
+/* Header / nav (como el de Aracne) -------------------------------------- */
 
 .site-header {
-	position: sticky; top: 0; z-index: 50;
+	position: relative; z-index: 50;
 	background: color-mix(in srgb, var(--bg) 82%, transparent);
 	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
 	border-bottom: 1px solid var(--border);
 }
 
-.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+/* Tres columnas: logo a la izquierda, menú en el centro de la página, idioma a la derecha */
+.nav {
+	max-width: 1720px; min-height: 84px; padding-block: 12px;
+	display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+	align-items: center; column-gap: 24px; row-gap: 6px;
+}
+@media (min-width: 900px) { .nav.container { padding-inline: 40px; } }
 
-.logo { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--mono); font-weight: 500; }
+.logo { justify-self: start; display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--mono); font-weight: 500; }
 .logo:hover { text-decoration: none; }
 .logo-mark {
 	display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
@@ -150,47 +157,44 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 .logo-backlit img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links { justify-self: center; display: flex; align-items: center; gap: 4px; }
 .nav-links a {
-	display: block; padding: 8px 12px; border-radius: 8px;
-	color: var(--text-muted); font-size: 0.92rem; font-weight: 500;
+	display: inline-flex; align-items: center; gap: 6px; padding: 10px 10px 8px; white-space: nowrap;
+	font: 500 18.5px/1.2 "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
+	color: var(--text); border-bottom: 1.5px solid transparent; user-select: none;
 }
-.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.nav-links a:hover { text-decoration: none; border-bottom-color: var(--border); }
+.nav-links a.active { border-bottom-color: var(--text); }
 
-.lang-switch { display: flex; margin-left: 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+/* Idioma: como los selectores de Aracne (píldora con el elegido relleno) */
+.lang-switch {
+	justify-self: end; display: inline-flex; padding: 3px; gap: 2px;
+	border: 1px solid var(--border); border-radius: 999px;
+}
 .lang-switch button {
-	font: 600 0.75rem var(--mono); padding: 6px 10px; border: 0; cursor: pointer;
+	font: 600 0.75rem var(--mono); padding: 7px 12px; border: 0; border-radius: 999px; cursor: pointer;
 	background: transparent; color: var(--text-muted);
 }
-.lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
-.nav-toggle { display: none; }
+.nav-toggle { display: none; }   /* sin menú hamburguesa: como en Aracne, el menú va en su propia línea */
 
-@media (max-width: 860px) {
-	.nav-toggle {
-		display: flex; flex-direction: column; justify-content: center; gap: 5px;
-		width: 42px; height: 42px; padding: 0 10px; border-radius: 10px; cursor: pointer;
-		background: var(--surface-2); border: 1px solid var(--border);
-	}
-	.nav-toggle .bar { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: transform .2s, opacity .2s; }
-	.nav-toggle[aria-expanded="true"] .bar:nth-child(2) { transform: translateY(7px) rotate(45deg); }
-	.nav-toggle[aria-expanded="true"] .bar:nth-child(3) { opacity: 0; }
-	.nav-toggle[aria-expanded="true"] .bar:nth-child(4) { transform: translateY(-7px) rotate(-45deg); }
-
-	.nav-links {
-		position: absolute; top: 64px; left: 0; right: 0;
-		flex-direction: column; align-items: stretch; gap: 2px;
-		padding: 12px 16px 20px; background: var(--bg); border-bottom: 1px solid var(--border);
-		display: none;
-	}
-	.nav-links.open { display: flex; }
-	.nav-links a { padding: 12px; font-size: 1rem; }
-	.lang-switch { margin: 8px 0 0; align-self: flex-start; }
-	.lang-switch button { padding: 8px 14px; }
-
-	/* Without JS the menu can't be toggled: keep links visible */
-	html:not(.js) .nav-links { position: static; display: flex; flex-direction: row; flex-wrap: wrap; padding: 0; border: 0; }
-	html:not(.js) .nav-toggle { display: none; }
+/* Si no cabe en una línea: logo e idioma arriba; el menú debajo, desplazable de lado
+   (homelab tiene un menú más largo: .nav-long pasa antes a dos líneas) */
+@media (max-width: 1180px) {
+	.nav.nav-long { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
+	.nav-long .nav-links { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; margin-inline: -10px; }
+	.nav-long .nav-links::-webkit-scrollbar { display: none; }
+	.nav-long .nav-links a { font-size: 17px; }
+	.nav-long .lang-switch { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 960px) {
+	.nav { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
+	.nav-links { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; margin-inline: -10px; }
+	.nav-links::-webkit-scrollbar { display: none; }
+	.nav-links a { font-size: 17px; }
+	.lang-switch { grid-column: 2; grid-row: 1; }
 }
 
 /* Hero ------------------------------------------------------------------ */
@@ -803,7 +807,8 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2)
 /* Print: clean, light, everything visible */
 @media print {
 	.site-header, .hero-visual, .hero-actions, .skip-link { display: none !important; }
-	body { background: #fff; color: #000; }
+	body { background: #fff; color: #000; height: auto; display: block; overflow: visible; }
+	.scroller { overflow: visible; }
 	body::before, body::after { display: none; }
 	.reveal { opacity: 1 !important; transform: none !important; }
 }

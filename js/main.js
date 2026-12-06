@@ -143,6 +143,9 @@
 		});
 		document.addEventListener('click', function (e) { if (!pop.contains(e.target)) closePop(); });
 		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+		// La página se desplaza dentro de .scroller (no la ventana): al desplazarla, se cierra
+		var scroller = document.getElementById('scroller');
+		if (scroller) scroller.addEventListener('scroll', closePop, { passive: true });
 		// Solo al cambiar el ancho: en móvil, ocultar la barra del navegador también dispara resize
 		var lastW = window.innerWidth;
 		window.addEventListener('resize', function () {
