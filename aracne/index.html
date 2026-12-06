@@ -144,7 +144,7 @@
 			border-bottom: 1.5px solid transparent;
 		}
 		nav.menu a:hover { border-bottom-color: var(--line); }
-		nav.menu a { padding-inline: 10px; }   /* todos igual de anchos: el menú no se mueve al cambiar de apartado */
+		nav.menu a { padding-inline: 10px; user-select: none; -webkit-user-select: none; }   /* todos igual de anchos: el menú no se mueve al cambiar de apartado */
 		nav.menu a[aria-current="true"] { border-bottom-color: var(--text); }
 		.top-actions { position: relative; display: flex; gap: 6px; align-items: center; }
 		.iconbtn {
@@ -2459,6 +2459,16 @@ window.AracneHist = (() => {
 	// Alto de la cabecera fija (cambia en el móvil, donde el menú va en dos líneas)
 	new ResizeObserver(([e]) => document.documentElement.style.setProperty("--head-h", `${Math.round(e.target.offsetHeight)}px`))
 		.observe(document.querySelector("header.top"));
+	// Botones del menú: cambiar de apartado sin que el navegador salte al ancla (pulsar dos veces
+	// el mismo, o hacer doble clic, no hace nada raro: se queda arriba)
+	for (const a of document.querySelectorAll("nav.menu a[data-page]")) {
+		a.addEventListener("click", (e) => {
+			if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // abrir en otra pestaña
+			e.preventDefault();
+			if (location.hash !== a.hash) { history.pushState(null, "", a.hash); applyPage(); }
+			$("scroller").scrollTo({ top: 0, behavior: "instant" });
+		});
+	}
 	window.addEventListener("hashchange", () => {
 		applyPage();
 		const target = { "#ofertas": "ofertas", "#candidaturas": "apps", "#historial": "hist" }[location.hash];
