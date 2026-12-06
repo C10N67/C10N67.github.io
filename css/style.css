@@ -142,20 +142,11 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 @media (min-width: 900px) { .nav.container { padding-inline: 40px; } }
 
-.logo { justify-self: start; display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--mono); font-weight: 500; }
+/* Nombre como el de Aracne: serif en mayúsculas, muy espaciado */
+.logo { justify-self: start; display: flex; align-items: center; color: var(--text); }
 .logo:hover { text-decoration: none; }
-.logo-mark {
-	display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
-	background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
-	font-weight: 700; font-size: 0.85rem;
-}
-.logo-text { font-size: 0.95rem; }
-/* Logo: silueta a contraluz (luz cian/violeta por detrás) */
-.logo-mark.logo-backlit {
-	width: 38px; height: 38px; padding: 0; overflow: hidden;
-	background: radial-gradient(circle at 50% 40%, rgba(242, 201, 138, .34), rgba(201, 123, 74, .18) 48%, transparent 74%), var(--surface-2);
-}
-.logo-backlit img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.logo-text { font: 500 25px/1 "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 960px) { .logo-text { font-size: 20px; letter-spacing: .18em; } }
 
 .nav-links { justify-self: center; display: flex; align-items: center; gap: 4px; }
 .nav-links a {
@@ -182,14 +173,14 @@ svg.filled { fill: currentColor; stroke: none; }
 
 /* Si no cabe en una línea: logo e idioma arriba; el menú debajo, desplazable de lado
    (homelab tiene un menú más largo: .nav-long pasa antes a dos líneas) */
-@media (max-width: 1180px) {
+@media (max-width: 1480px) {
 	.nav.nav-long { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
 	.nav-long .nav-links { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; margin-inline: -10px; }
 	.nav-long .nav-links::-webkit-scrollbar { display: none; }
 	.nav-long .nav-links a { font-size: 17px; }
 	.nav-long .lang-switch { grid-column: 2; grid-row: 1; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1240px) {
 	.nav { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
 	.nav-links { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; margin-inline: -10px; }
 	.nav-links::-webkit-scrollbar { display: none; }
