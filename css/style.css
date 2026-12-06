@@ -528,6 +528,14 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2)
 	.case-cover { width: 160px; margin-bottom: 32px; }
 }
 
+/* Tarjeta entera como enlace: el enlace del título se estira sobre toda la tarjeta */
+.card:has(.card-stretch) { position: relative; cursor: pointer; }
+.card-stretch { color: inherit; }
+.card-stretch:hover { text-decoration: none; }
+.card-stretch::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.card-stretch:focus-visible { outline: none; }
+.card:has(.card-stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card:has(.card-stretch):hover h3 { color: var(--accent); }
 .card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 600; font-size: 0.92rem; }
 .card-link::after { content: "→"; transition: transform .15s; }
 .card-link:hover { text-decoration: none; }

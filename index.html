@@ -23,7 +23,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-	<link rel="stylesheet" href="css/style.css?v=b3f11767" />
+	<link rel="stylesheet" href="css/style.css?v=0d57ae80" />
 	<script>document.documentElement.classList.add('js');</script>
 	<script src="/js/visitas.js" defer></script>
 </head>
@@ -259,15 +259,15 @@
 
 			<div class="cards">
 				<article class="card card-featured has-cover">
-					<a class="card-cover" href="tfg.html" tabindex="-1" aria-hidden="true">
+					<span class="card-cover" aria-hidden="true">
 						<img src="images/tfg-portada.jpg" width="600" height="848" alt="" loading="lazy" />
-					</a>
+					</span>
 					<div class="card-body">
 					<div class="card-top">
 						<span class="card-kicker"><span lang="es">TFG · 2026</span><span lang="en">Thesis · 2026</span></span>
 						<svg class="card-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.2"/><path d="M12 13v8"/></svg>
 					</div>
-					<h3><span lang="es">Núcleo 5G como CNFs en Kubernetes</span><span lang="en">5G Core as CNFs on Kubernetes</span></h3>
+					<h3><a class="card-stretch" href="tfg.html"><span lang="es">Núcleo 5G como CNFs en Kubernetes</span><span lang="en">5G Core as CNFs on Kubernetes</span></a></h3>
 					<p lang="es">
 						Red 5G SA completa con OpenAirInterface sobre Kubernetes: núcleo desplegado con Helm, interfaces N2/N3/N4/N6
 						separadas con Multus y macvlan, y gNB + UE por rfsim. El UE se registra con 5G-AKA, abre su sesión PDU y navega
@@ -281,7 +281,6 @@
 					<ul class="tags">
 						<li>5G SA</li><li>OAI</li><li>Kubernetes</li><li>Helm</li><li>Multus</li><li>NGAP</li><li>GTP-U</li><li>PFCP</li>
 					</ul>
-					<a class="card-link" href="tfg.html"><span lang="es">Ver caso de estudio</span><span lang="en">Read the case study</span></a>
 					</div>
 				</article>
 
@@ -289,7 +288,7 @@
 					<div class="card-flow">
 						<img class="card-thumb card-thumb-float" src="images/homelab-osas.webp" width="104" height="104" alt="Ilustración de la Osa Mayor y la Osa Menor" loading="lazy" align="right" />
 						<span class="card-kicker">Homelab</span>
-						<h3><span lang="es">Clúster Kubernetes en casa</span><span lang="en">Home Kubernetes cluster</span></h3>
+						<h3><a class="card-stretch" href="homelab.html"><span lang="es">Clúster Kubernetes en casa</span><span lang="en">Home Kubernetes cluster</span></a></h3>
 						<p lang="es">
 							Un portátil reciclado con Proxmox dividido en dos nodos Debian, OsaMayor y OsaMenor, más Orion, una Raspberry Pi 4
 							como tercer nodo, con Kubernetes montado con kubeadm y Calico como CNI. Mi laboratorio para practicar de cara a la CKA.
@@ -302,7 +301,6 @@
 					<ul class="tags">
 						<li>Kubernetes</li><li>kubeadm</li><li>Calico</li><li>Proxmox</li><li>Debian</li><li>Raspberry Pi</li>
 					</ul>
-					<a class="card-link" href="homelab.html"><span lang="es">Ver el homelab</span><span lang="en">Explore the homelab</span></a>
 				</article>
 
 				<article class="card">
