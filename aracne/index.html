@@ -353,6 +353,10 @@
 		/* España / Internacional */
 		/* Fila de filtros: estados a la izquierda, iconos a la derecha y el contador debajo */
 		#panel .filters .tools { margin-left: auto; }
+		/* Estados de Ofertas y de Candidaturas: mismo ancho, mismos botones y a la misma altura */
+		#seg, #appSeg { display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(390px, 100%); }
+		#seg button, #appSeg button { padding-inline: 8px; text-align: center; white-space: nowrap; }
+		#panel .filters, #apps .filters { min-height: 44px; }
 		@media (max-width: 700px) { #panel .filters .tools { margin-left: 0; } }
 		/* Contador de ofertas: en vertical, sin fondo, en el borde derecho junto a la barra de scroll */
 		.list-foot {
