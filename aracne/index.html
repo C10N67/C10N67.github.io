@@ -303,6 +303,17 @@
 		.sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
 		.sec-head h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 40px)/1.1 var(--serif); }
 		.sec-head .rule { height: 1px; background: var(--line); }
+		/* Título + última búsqueda en GitHub Actions, a la derecha */
+		.sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; min-width: 0; }
+		.sec-title h2 { flex: none; }
+		.last-run { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-muted); min-width: 0; max-width: 100%; }
+		.last-run > :last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		/* En el móvil no cabe junto al título (y lo movería): está en el menú del botón de rastreo */
+		@media (max-width: 700px) { .last-run { display: none !important; } }
+		.last-run:empty { display: none; }
+		.last-run a { color: inherit; text-decoration: none; }
+		.last-run a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+		.last-run b { color: var(--text); font-weight: 600; }
 		@media (max-width: 560px) { .sec-head h2 { font-size: clamp(24px, 7vw, 32px); } }
 
 		.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 22px; }
@@ -888,7 +899,10 @@
 	<!-- Panel -->
 	<section id="panel" hidden>
 		<div class="sec-head" id="ofertas">
-			<h2 id="listTitle">Ofertas pendientes</h2>
+			<div class="sec-title">
+				<h2 id="listTitle">Ofertas pendientes</h2>
+				<p class="last-run" id="lastRun" aria-live="polite"></p>
+			</div>
 			<span class="rule"></span>
 		</div>
 
@@ -1748,6 +1762,13 @@ window.AracneHist = (() => {
 			text = [ok ? "Última búsqueda " : "La última búsqueda falló ", el("b", {}, ago(w.updated_at || w.created_at)), ` · ${how}`];
 			link = w.html_url;
 		}
+		// Lo mismo, en corto, junto al título de Ofertas (enlaza al registro de la ejecución en GitHub)
+		const copy = run.error ? ["No se pudo consultar la última búsqueda"]   // el detalle, al pasar el ratón
+			: text.map((t) => (typeof t === "string" ? t : t.cloneNode(true)));
+		$("lastRun").title = run.error || "";
+		$("lastRun").replaceChildren(el("span", { class: "dot " + dot }),
+			link ? el("a", { href: safeUrl(link), target: "_blank", rel: "noopener noreferrer", title: "Ver el registro en GitHub Actions" }, ...copy)
+				: el("span", {}, ...copy));
 		$("runStatus").replaceChildren(el("span", { class: "dot " + dot }), el("span", {}, ...text),
 			...(link ? [el("a", { href: safeUrl(link), target: "_blank", rel: "noopener noreferrer" }, "Ver registro ↗")] : []));
 		$("crawlBadge").className = "badge " + dot;
