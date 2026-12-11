@@ -524,6 +524,106 @@
 		#hist .hempty { padding: 22px; color: var(--text-muted); margin: 0; }
 		#hist .hfoot { color: var(--text-muted); font-size: 13px; margin: 10px 2px 0; }
 
+		/* ---------- Entrevistas: calendario del mes + próximas ---------- */
+		#hist .cal-wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+		@media (max-width: 960px) { #hist .cal-wrap { grid-template-columns: minmax(0, 1fr); } }
+		#hist .cal { padding: 16px 18px 18px; }
+		#hist .cal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 14px; }
+		#hist .cal-bar h3 { margin: 0 4px; font: 500 26px/1.1 var(--serif); min-width: 8.6em; }
+		#hist .cal-bar h3::first-letter { text-transform: uppercase; }
+		#hist .cal-bar .end { margin-left: auto; display: flex; gap: 8px; }
+		#hist .cal-nav {
+			flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer;
+			border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--text); font-size: 19px; line-height: 1;
+		}
+		#hist .cal-nav:hover { background: var(--bg-alt); }
+		#hist .cal-grid {
+			display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px;
+			background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden;
+		}
+		#hist .cal-wd { background: var(--surface); padding: 7px 8px; font: 600 11.5px var(--sans); color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+		#hist .cal-wd .s { display: none; }
+		#hist .cal-day { background: var(--card); min-height: 96px; min-width: 0; padding: 5px 5px 7px; display: flex; flex-direction: column; gap: 3px; }
+		#hist .cal-day.can { cursor: pointer; }
+		#hist .cal-day.out { background: color-mix(in srgb, var(--bg-alt) 60%, var(--card)); }
+		#hist .cal-num {
+			align-self: flex-start; display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+			background: none; color: var(--text); font: 500 13px var(--sans); font-variant-numeric: tabular-nums;
+		}
+		button.cal-num { cursor: pointer; }
+		#hist .cal-day.out .cal-num { color: var(--text-muted); }
+		#hist .cal-day.can:hover .cal-num { background: var(--bg-alt); }
+		#hist .cal-day.today .cal-num, #hist .cal-day.today:hover .cal-num { background: var(--ink); color: var(--on-ink); }
+		#hist .cal-ev {
+			--ev: var(--ok); display: block; width: 100%; min-width: 0; text-align: left; cursor: pointer;
+			border: 0; border-left: 3px solid var(--ev); border-radius: 5px; background: color-mix(in srgb, var(--ev) 14%, transparent);
+			color: var(--text); padding: 3px 6px; font: 12px/1.3 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+		}
+		#hist .cal-ev:hover { background: color-mix(in srgb, var(--ev) 24%, transparent); }
+		#hist .cal-ev b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+		#hist .cal-ev .co { display: block; overflow: hidden; text-overflow: ellipsis; }
+		#hist .cal-ev.test { --ev: var(--warn); }
+		#hist .cal-ev.past { opacity: .62; }
+		#hist .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 2px 0; font-size: 13px; color: var(--text-muted); }
+		#hist .cal-legend span { display: inline-flex; align-items: center; gap: 7px; }
+		#hist .cal-legend i { width: 10px; height: 10px; border-radius: 3px; }
+		@media (max-width: 560px) {
+			#hist .cal { padding: 12px 10px 14px; }
+			#hist .cal-bar h3 { font-size: 22px; min-width: 0; flex: 1 1 auto; }
+			#hist .cal-bar .end { margin-left: 0; width: 100%; }
+			#hist .cal-bar .end .btn { flex: 1 1 0; }
+			#hist .cal-wd { padding: 6px 0; text-align: center; }
+			#hist .cal-wd .l { display: none; }
+			#hist .cal-wd .s { display: inline; }
+			#hist .cal-day { min-height: 62px; padding: 3px 2px 4px; align-items: center; }
+			#hist .cal-num { align-self: center; }
+			#hist .cal-ev { padding: 2px 2px; border-left-width: 2px; font-size: 10.5px; text-overflow: clip; text-align: center; }
+			#hist .cal-ev .co { display: none; }
+			#hist .cal-ev:not(:has(b)) .co { display: block; }
+		}
+
+		#hist .cal-side { padding: 16px 18px 12px; }
+		#hist .cal-side h3 { margin: 0 0 4px; font: 500 22px/1.2 var(--serif); }
+		#hist .cal-side h3 small { font: 13px var(--sans); color: var(--text-muted); margin-left: 6px; }
+		#hist .cal-side .hempty { padding: 10px 0 14px; font-size: 14px; }
+		#hist .ivs { display: grid; }
+		#hist .iv { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 2px 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+		#hist .iv:first-child { border-top: 0; }
+		#hist .iv .dt { border: 1px solid var(--line); border-radius: 10px; text-align: center; padding: 3px 0 5px; line-height: 1.15; }
+		#hist .iv .dt span { display: block; font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+		#hist .iv .dt b { display: block; font: 500 24px/1.05 var(--serif); font-variant-numeric: lining-nums; }
+		#hist .iv.soon .dt { border-color: var(--ok); background: var(--ok-soft); }
+		#hist .iv.past { opacity: .75; }
+		#hist .iv-main { min-width: 0; display: grid; gap: 1px; }
+		#hist .iv h4 { margin: 0; font: 500 19px/1.2 var(--serif); overflow-wrap: anywhere; }
+		#hist .iv h4 button { border: 0; background: none; padding: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+		#hist .iv h4 button:hover { text-decoration: underline; text-underline-offset: 3px; }
+		#hist .iv .muted { color: var(--text-muted); font-size: 13px; }
+		#hist .iv .meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: var(--text-muted); }
+		#hist .iv .meta .rel { color: var(--ok); font-weight: 600; }
+		#hist .iv .meta a { overflow-wrap: anywhere; }
+		#hist .cal-todo { margin: 6px 0 8px; padding: 11px 13px; border-radius: 12px; background: var(--warn-soft); font-size: 13.5px; display: grid; gap: 6px; }
+		#hist .cal-todo p { margin: 0; color: var(--text-muted); }
+		#hist .cal-todo div { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+		#hist .cal-todo b { font-weight: 600; }
+		#hist .cal-side details { border-top: 1px solid var(--line-soft); padding: 10px 0 4px; margin-top: 4px; }
+		#hist .cal-side details summary { cursor: pointer; color: var(--accent); font-size: 14px; width: max-content; }
+		#hist .cal-side .cal-export { display: block; margin: 8px 0 4px; }
+
+		/* Diálogo de una entrevista */
+		dialog.iv-dlg { width: min(620px, calc(100% - 24px)); }
+		.iv-dlg .fld { display: grid; gap: 4px; font-size: 13px; color: var(--text-muted); }
+		.iv-dlg .tune-grid select { width: 100%; }
+		.iv-dlg input[type="text"], .iv-dlg input[type="date"], .iv-dlg input[type="time"] {
+			width: 100%; min-width: 0; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font: inherit; font-size: 15px;
+		}
+		.iv-dlg select, .iv-dlg textarea { width: 100%; color: var(--text); font: inherit; font-size: 15px; }
+		.iv-dlg textarea { resize: vertical; min-height: 70px; }
+		.iv-dlg .cal-links { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+		.iv-dlg .dlg-foot .del-iv { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+		.iv-dlg .dlg-foot .del-iv:hover { background: var(--bad-soft); }
+		@media (max-width: 860px) { .iv-dlg input, .iv-dlg select, .iv-dlg textarea { font-size: 16px !important; } }
+
 		/* ---------- Mis candidaturas ---------- */
 		.apps { display: grid; gap: 10px; }
 		.app {
@@ -967,7 +1067,31 @@
 	<section id="hist" hidden aria-labelledby="histTitle">
 		<div class="sec-head"><h2 id="histTitle">Historial</h2><span class="rule"></span></div>
 		<div class="hgrid">
-		<p class="lede">Las candidaturas que has enviado y los rechazos que te han llegado, día a día, y cuánto tardan las empresas en responder.</p>
+		<p class="lede">Tus entrevistas en el calendario, las candidaturas que has enviado y los rechazos que te han llegado, día a día, y cuánto tardan las empresas en responder.</p>
+
+		<section aria-labelledby="hCalT" id="hCal">
+			<div class="sec-head small"><h2 id="hCalT">Entrevistas</h2><span class="rule"></span></div>
+			<div class="cal-wrap">
+				<div class="card cal">
+					<div class="cal-bar">
+						<button class="cal-nav" type="button" id="calPrev" aria-label="Mes anterior">‹</button>
+						<h3 id="calMonth" aria-live="polite"></h3>
+						<button class="cal-nav" type="button" id="calNext" aria-label="Mes siguiente">›</button>
+						<div class="end">
+							<button class="btn soft sm" type="button" id="calToday">Hoy</button>
+							<button class="btn primary sm" type="button" id="calAdd">Añadir entrevista</button>
+						</div>
+					</div>
+					<div class="cal-grid" id="calGrid"></div>
+					<div class="cal-legend" aria-hidden="true">
+						<span><i style="background:var(--ok)"></i>Entrevista</span>
+						<span><i style="background:var(--warn)"></i>Prueba técnica</span>
+						<span id="calHint"></span>
+					</div>
+				</div>
+				<div class="card cal-side" id="calSide"></div>
+			</div>
+		</section>
 		<p class="empty" id="hEmpty" hidden>Todavía no has enviado ninguna candidatura. Márcalas como enviadas en Ofertas y aparecerán aquí.</p>
 		<div class="hgrid" id="hContent">
 		<section aria-label="Resumen">
@@ -1070,6 +1194,39 @@
 			<label class="chk grow"><input type="checkbox" id="tRun" /> Buscar ofertas al guardar</label>
 			<button class="btn soft" type="button" data-close>Cancelar</button>
 			<button class="btn primary" type="submit" id="tSave">Guardar cambios</button>
+		</div>
+	</form>
+</dialog>
+
+<dialog class="dlg iv-dlg" id="ivDlg" aria-labelledby="ivTitle">
+	<form id="ivForm" novalidate>
+		<div class="dlg-head">
+			<h2 id="ivTitle">Nueva entrevista</h2>
+			<button class="x" type="button" data-close aria-label="Cerrar">×</button>
+		</div>
+		<div class="dlg-body">
+			<label class="fld">Candidatura<select id="ivOffer"></select></label>
+			<div class="tune-grid">
+				<label>Empresa<input type="text" id="ivEmpresa" required autocomplete="off" /></label>
+				<label>Puesto<input type="text" id="ivPuesto" autocomplete="off" /></label>
+				<label>Día<input type="date" id="ivFecha" required /></label>
+				<label>Tipo<select id="ivTipo"></select></label>
+				<label>Empieza<input type="time" id="ivHora" /></label>
+				<label>Termina<input type="time" id="ivFin" /></label>
+			</div>
+			<label class="fld">Lugar o enlace<input type="text" id="ivLugar" placeholder="Enlace de Teams o Meet, dirección o teléfono" autocomplete="off" /></label>
+			<label class="fld">Notas<textarea id="ivNotas" rows="3" placeholder="Con quién hablas, qué preparar, qué tienes que confirmar…"></textarea></label>
+			<label class="chk" id="ivMarkWrap"><input type="checkbox" id="ivMark" checked /> <span id="ivMarkTxt"></span></label>
+			<p class="note cal-links" id="ivCal">Añadir a tu calendario:
+				<a id="ivGcal" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+				<button class="linkbtn" type="button" id="ivIcs">Descargar .ics</button>
+			</p>
+		</div>
+		<div class="dlg-foot">
+			<button class="btn soft del-iv" type="button" id="ivDel">Eliminar</button>
+			<span class="grow"></span>
+			<button class="btn soft" type="button" data-close>Cancelar</button>
+			<button class="btn primary" type="submit" id="ivSave">Guardar</button>
 		</div>
 	</form>
 </dialog>
@@ -1683,7 +1840,7 @@ window.AracneHist = (() => {
 	async function putFile(url, text, fileSha, message) {
 		const r = await fetch(url, {
 			method: "PUT", headers: headers({ "Content-Type": "application/json" }),
-			body: JSON.stringify({ message, content: b64encode(text), sha: fileSha, branch: BRANCH }),
+			body: JSON.stringify({ message, content: b64encode(text), sha: fileSha || undefined, branch: BRANCH }),   // sin sha: archivo nuevo
 		});
 		const body = await r.json().catch(() => null);
 		if (r.ok) return body.content.sha;
@@ -2422,7 +2579,7 @@ window.AracneHist = (() => {
 			list.replaceChildren(...visible.map(jobCard));
 		}
 		if (page === "apps") renderApps();
-		if (page === "hist") window.AracneHist.render(rows);
+		if (page === "hist") { window.AracneHist.render(rows); renderCal(); }
 	}
 
 	/* ---------- Mis candidaturas ---------- */
@@ -2494,7 +2651,7 @@ window.AracneHist = (() => {
 		}
 		$("q").placeholder = page === "apps" ? "Busca en tus candidaturas…" : "Busca un puesto o empresa…";
 		if (page === "apps") renderApps();
-		if (page === "hist") window.AracneHist.render(rows);
+		if (page === "hist") { window.AracneHist.render(rows); renderCal(); }
 	}
 	// Alto de la cabecera fija (cambia en el móvil, donde el menú va en dos líneas)
 	new ResizeObserver(([e]) => document.documentElement.style.setProperty("--head-h", `${Math.round(e.target.offsetHeight)}px`))
@@ -2598,6 +2755,7 @@ window.AracneHist = (() => {
 	$("logout").addEventListener("click", () => {
 		openPop("account", false);
 		store.del(TOKEN_KEY); token = null; rows = []; header = []; sha = null;
+		Object.assign(iv, { list: [], sha: null, state: "idle", error: "", month: "", editing: null });
 		clearTimeout(run.timer); Object.assign(run, { last: null, waitingSince: 0, baseline: 0, tracking: null, error: "" });
 		showConnect();
 		toast("Token borrado de este navegador");
@@ -2605,7 +2763,7 @@ window.AracneHist = (() => {
 	$("refresh").addEventListener("click", async (e) => {
 		const b = e.currentTarget; b.disabled = true;
 		try {
-			await queue; await load(); renderSources(); render(); toast("Actualizado");
+			await queue; await load(); iv.state = "idle"; renderSources(); render(); toast("Actualizado");
 			if (!run.tracking && !run.waitingSince) pollRun();
 		}
 		catch (err) { toast(err.message, true); }
@@ -2761,6 +2919,297 @@ window.AracneHist = (() => {
 	for (const [id, list, w, r] of [["kwNew", "kw", "kwNewW", "kwNewReq"], ["negNew", "neg", "negNewW"]]) {
 		$(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addWord(list, id, w, r); } });
 	}
+
+	/* ---------- Entrevistas: calendario del Historial (data/entrevistas.json) ----------
+	   Cada entrevista: { id, oferta (id de su fila en ofertas.csv, o vacío), empresa, puesto,
+	   fecha AAAA-MM-DD, hora HH:MM, fin HH:MM, tipo, lugar, notas }. Se guarda en un archivo
+	   propio para no chocar con los commits de la búsqueda en ofertas.csv. */
+	const IV_PATH = "data/entrevistas.json";
+	const IV_API = `https://api.github.com/repos/${REPO}/contents/${IV_PATH}`;
+	const IV_TYPES = ["Videollamada", "Teléfono", "Presencial", "Dinámica de grupo", "Prueba técnica", "Otra"];
+	const IV_COMMENT = "Entrevistas del calendario del panel (Historial). Las guarda el panel; también se pueden editar a mano.";
+	const WEEKDAYS = [["lun", "L"], ["mar", "M"], ["mié", "X"], ["jue", "J"], ["vie", "V"], ["sáb", "S"], ["dom", "D"]];
+	const iv = { list: [], sha: null, state: "idle", error: "", month: "", editing: null };
+	const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+	const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+	const dayDate = (iso) => new Date(iso + "T00:00:00");
+	const ivValid = (x) => x && ISO_DAY.test(x.fecha || "");
+	const ivSort = (a, b) => (a.fecha || "").localeCompare(b.fecha || "") || (a.hora || "99").localeCompare(b.hora || "99");
+	const ivTest = (x) => x.tipo === "Prueba técnica";
+	const ivTime = (x) => x.hora ? (x.fin ? `${x.hora}–${x.fin}` : x.hora) : "Sin hora";
+	const newIvId = () => "iv-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+	async function loadIv() {
+		const r = await fetch(`${IV_API}?ref=${BRANCH}`, { headers: headers(), cache: "no-store" });
+		if (r.status === 404) { iv.list = []; iv.sha = null; return; }   // aún no hay ninguna guardada
+		const body = await r.json().catch(() => null);
+		if (!r.ok) throw new Error(explain(r.status, body));
+		let data;
+		try { data = JSON.parse(b64decode(body.content || "") || "{}"); }
+		catch { throw new Error(`${IV_PATH} no es un JSON válido: corrígelo en GitHub.`); }
+		iv.list = (Array.isArray(data.entrevistas) ? data.entrevistas : []).filter((x) => x && typeof x === "object");
+		for (const x of iv.list) if (!x.id) x.id = newIvId();
+		iv.sha = body.sha;
+	}
+	function ensureIv() {
+		if (iv.state !== "idle" || !token) return;
+		iv.state = "loading";
+		loadIv().then(() => { iv.state = "ready"; }, (e) => { iv.state = "error"; iv.error = e.message; }).then(renderCal);
+	}
+	function saveIv(mutate, message, done) {
+		mutate(iv.list);
+		renderCal();
+		const write = () => putFile(IV_API,
+			JSON.stringify({ comentario: IV_COMMENT, entrevistas: [...iv.list].sort(ivSort) }, null, 1) + "\n", iv.sha, message);
+		queue = queue.then(async () => {
+			try {
+				iv.sha = await write();
+			} catch (e) {
+				if (e.status === 409 || e.status === 422) {   // cambió en GitHub mientras tanto: recargar y reaplicar
+					await loadIv(); mutate(iv.list); iv.sha = await write();
+				} else throw e;
+			}
+			toast(done || "Guardado en GitHub");
+		}).catch(async (e) => {
+			if (e.status === 403) { canWrite = false; toast("Tu token solo permite leer. Dale permiso Contents: Read and write para guardar entrevistas.", true); }
+			else toast("No se pudo guardar la entrevista: " + e.message, true);
+			try { await loadIv(); } catch {}
+			renderCal();
+		});
+		return queue;
+	}
+	const upsertIv = (item) => (list) => {
+		const i = list.findIndex((x) => x.id === item.id);
+		if (i >= 0) list[i] = item; else list.push(item);
+	};
+	const removeIv = (id) => (list) => {
+		const i = list.findIndex((x) => x.id === id);
+		if (i >= 0) list.splice(i, 1);
+	};
+
+	/* Calendario del mes */
+	function renderCal() {
+		if (page !== "hist" || !document.body.classList.contains("connected")) return;
+		ensureIv();
+		const now = today();
+		if (!iv.month) iv.month = now.slice(0, 7);
+		const [y, m] = iv.month.split("-").map(Number);
+		$("calMonth").textContent = new Date(y, m - 1, 1).toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+		$("calAdd").hidden = !canWrite;
+		$("calHint").textContent = iv.state === "loading" ? "Cargando entrevistas…"
+			: iv.state === "error" ? "No se pudieron cargar: " + iv.error
+			: canWrite ? "Pulsa un día para añadir una entrevista" : "";
+
+		const byDay = new Map();
+		for (const x of iv.list) if (ivValid(x)) (byDay.get(x.fecha) || byDay.set(x.fecha, []).get(x.fecha)).push(x);
+		const first = new Date(y, m - 1, 1), last = new Date(y, m, 0);
+		const start = new Date(y, m - 1, 1 - (first.getDay() + 6) % 7);
+		const end = new Date(y, m - 1, last.getDate() + (6 - (last.getDay() + 6) % 7));
+		const cells = WEEKDAYS.map(([l, s]) => el("div", { class: "cal-wd", "aria-hidden": "true" }, el("span", { class: "l" }, l), el("span", { class: "s" }, s)));
+		for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+			const iso = isoOf(d);
+			const evs = (byDay.get(iso) || []).sort(ivSort);
+			const label = d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+			const cls = ["cal-day", d.getMonth() !== m - 1 && "out", iso === now && "today", canWrite && "can"].filter(Boolean).join(" ");
+			cells.push(el("div", { class: cls, onclick: canWrite ? (e) => { if (!e.target.closest(".cal-ev")) openIv(null, iso); } : null },
+				canWrite
+					? el("button", { type: "button", class: "cal-num", "aria-label": `${label}: añadir entrevista` + (evs.length ? ` (ya tiene ${evs.length})` : "") }, String(d.getDate()))
+					: el("span", { class: "cal-num", "aria-label": label }, String(d.getDate())),
+				evs.map((x) => el("button", {
+					type: "button", class: "cal-ev" + (ivTest(x) ? " test" : "") + (iso < now ? " past" : ""),
+					title: `${ivTime(x)} · ${x.empresa || "Entrevista"}${x.puesto ? " · " + x.puesto : ""} · ${x.tipo || ""}`,
+					"aria-label": `${x.tipo || "Entrevista"} con ${x.empresa || "empresa sin nombre"}, ${label}, ${ivTime(x)}`,
+					onclick: () => openIv(x),
+				}, x.hora ? el("b", {}, x.hora) : null, el("span", { class: "co" }, x.empresa || "Entrevista")))));
+		}
+		$("calGrid").replaceChildren(...cells);
+		renderIvSide(now);
+	}
+
+	/* Columna lateral: próximas, candidaturas en «Entrevista» sin fecha y pasadas */
+	function ivItem(x, now) {
+		const d = dayDate(x.fecha);
+		const diff = daysBetween(now, x.fecha);
+		const rel = diff === 0 ? "Hoy" : diff === 1 ? "Mañana" : diff > 1 && diff < 7 ? `En ${diff} días` : "";
+		const link = /^https?:\/\//i.test(x.lugar || "") ? x.lugar : "";
+		const wd = d.toLocaleDateString("es-ES", { weekday: "short" }).replace(".", "");
+		const mon = d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
+		return el("article", { class: "iv" + (diff < 0 ? " past" : diff <= 1 ? " soon" : "") },
+			el("div", { class: "dt", "aria-hidden": "true" }, el("span", {}, wd), el("b", {}, String(d.getDate())), el("span", {}, mon)),
+			el("div", { class: "iv-main" },
+				el("h4", {}, el("button", { type: "button", onclick: () => openIv(x), title: canWrite ? "Ver o cambiar" : "Ver" }, x.empresa || "Entrevista")),
+				x.puesto ? el("div", { class: "muted" }, x.puesto) : null,
+				el("div", { class: "meta" },
+					el("span", { class: "sr-only" }, d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })),
+					rel ? el("span", { class: "rel" }, rel) : null,
+					el("span", {}, ivTime(x)),
+					x.tipo ? el("span", {}, x.tipo) : null),
+				x.lugar ? el("div", { class: "meta" }, link
+					? el("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, /teams\.(microsoft|live)/i.test(link) ? "Abrir en Teams" : /meet\.google/i.test(link) ? "Abrir en Meet" : /zoom\.us/i.test(link) ? "Abrir en Zoom" : "Abrir el enlace")
+					: el("span", {}, x.lugar)) : null));
+	}
+	function renderIvSide(now) {
+		const side = $("calSide");
+		const valid = iv.list.filter(ivValid).sort(ivSort);
+		const next = valid.filter((x) => x.fecha >= now);
+		const past = valid.filter((x) => x.fecha < now).reverse();
+		const linked = new Set(valid.map((x) => x.oferta).filter(Boolean));
+		const noDate = rows.filter((o) => ["entrevista", "prueba técnica", "prueba tecnica"].includes(state(o)) && !linked.has(keyOf(o)));
+		side.replaceChildren(...[
+			el("h3", {}, "Próximas", next.length ? el("small", {}, String(next.length)) : null),
+			iv.state === "loading" && !iv.list.length ? el("p", { class: "hempty" }, "Cargando…")
+				: next.length ? el("div", { class: "ivs" }, next.map((x) => ivItem(x, now)))
+				: el("p", { class: "hempty" }, "No tienes entrevistas próximas." + (canWrite ? " Añádelas desde el calendario cuando te convoquen." : "")),
+			noDate.length ? el("div", { class: "cal-todo" },
+				el("p", {}, noDate.length === 1 ? "Esta candidatura está en «Entrevista» pero no tiene fecha:" : "Estas candidaturas están en «Entrevista» o «Prueba técnica» pero no tienen fecha:"),
+				noDate.map((o) => el("div", {}, el("b", {}, o.empresa || "Sin empresa"), el("span", { class: "muted" }, o.puesto || ""),
+					canWrite ? el("button", { type: "button", class: "linkbtn", onclick: () => openIv(null, "", keyOf(o)) }, "Ponerle fecha") : null))) : null,
+			past.length ? el("details", {}, el("summary", {}, `Pasadas · ${past.length}`), el("div", { class: "ivs" }, past.map((x) => ivItem(x, now)))) : null,
+			valid.length ? el("button", { type: "button", class: "linkbtn cal-export", onclick: () => downloadIcs(next.length ? next : valid, "entrevistas") },
+				next.length ? "Añadir las próximas a tu calendario (.ics)" : "Descargar todas (.ics)") : null,
+		].filter(Boolean));
+	}
+
+	/* Diálogo: añadir, ver, cambiar o eliminar una entrevista */
+	function ivForm() {
+		return {
+			oferta: $("ivOffer").value, empresa: $("ivEmpresa").value.trim(), puesto: $("ivPuesto").value.trim(),
+			fecha: $("ivFecha").value, hora: $("ivHora").value, fin: $("ivFin").value, tipo: $("ivTipo").value,
+			lugar: $("ivLugar").value.trim(), notas: $("ivNotas").value.trim(),
+		};
+	}
+	const ivTarget = (f) => ivTest(f) ? "prueba técnica" : "entrevista";
+	function syncIv() {
+		const f = ivForm();
+		const o = f.oferta ? rows.find((r) => keyOf(r) === f.oferta) : null;
+		$("ivMarkWrap").hidden = !(o && canWrite && !RESPONSE_STATES.has(state(o)));
+		$("ivMarkTxt").textContent = `Poner la candidatura en «${ivTest(f) ? "Prueba técnica" : "Entrevista"}»`;
+		$("ivFin").setCustomValidity(f.hora && f.fin && f.fin <= f.hora ? "Tiene que terminar después de empezar." : "");
+		$("ivCal").hidden = !ISO_DAY.test(f.fecha) || !f.empresa;
+		if (!$("ivCal").hidden) $("ivGcal").href = gcalUrl(f);
+	}
+	function openIv(x, iso, offerKey) {
+		iv.editing = x ? x.id : null;
+		const f = Object.assign({ oferta: offerKey || "", empresa: "", puesto: "", fecha: iso || today(), hora: "", fin: "", tipo: "Videollamada", lugar: "", notas: "" }, x || {});
+		if (!x && offerKey) {
+			const o = rows.find((r) => keyOf(r) === offerKey);
+			if (o) { f.empresa = o.empresa || ""; f.puesto = o.puesto || ""; if (["prueba técnica", "prueba tecnica"].includes(state(o))) f.tipo = "Prueba técnica"; }
+		}
+		// Para enlazarla: las candidaturas en curso (y la que ya tenga, aunque ya no lo esté)
+		const opts = rows.filter((o) => (isApp(o) && !rejected(o) && !discarded(o)) || keyOf(o) === f.oferta)
+			.sort((a, b) => (a.empresa || "").localeCompare(b.empresa || "", "es") || (a.puesto || "").localeCompare(b.puesto || "", "es"));
+		$("ivOffer").replaceChildren(el("option", { value: "" }, "Ninguna: escribe la empresa"),
+			...opts.map((o) => el("option", { value: keyOf(o), selected: keyOf(o) === f.oferta }, `${o.empresa || "Sin empresa"} · ${o.puesto || "(sin título)"}`)),
+			...(f.oferta && !opts.some((o) => keyOf(o) === f.oferta) ? [el("option", { value: f.oferta, selected: true }, "(oferta que ya no está en ofertas.csv)")] : []));
+		$("ivTipo").replaceChildren(...[...IV_TYPES, ...(f.tipo && !IV_TYPES.includes(f.tipo) ? [f.tipo] : [])]
+			.map((t) => el("option", { value: t, selected: t === f.tipo }, t)));
+		$("ivEmpresa").value = f.empresa; $("ivPuesto").value = f.puesto; $("ivFecha").value = f.fecha;
+		$("ivHora").value = f.hora; $("ivFin").value = f.fin; $("ivLugar").value = f.lugar; $("ivNotas").value = f.notas;
+		$("ivMark").checked = true;
+		$("ivTitle").textContent = x ? (canWrite ? "Entrevista" : "Entrevista (solo lectura)") : "Nueva entrevista";
+		for (const n of $("ivForm").querySelectorAll(".dlg-body input, .dlg-body select, .dlg-body textarea")) n.disabled = !canWrite;
+		$("ivDel").hidden = !x || !canWrite;
+		$("ivSave").hidden = !canWrite;
+		syncIv();
+		$("ivDlg").showModal();
+		if (!x && canWrite) (f.empresa ? $("ivHora") : $("ivOffer")).focus();
+	}
+	function submitIv(e) {
+		e.preventDefault();
+		if (!canWrite) return;
+		syncIv();
+		if (!$("ivForm").reportValidity()) return;
+		const f = ivForm();
+		const editing = !!iv.editing;
+		const item = Object.assign({ id: iv.editing || newIvId() }, f);
+		const o = f.oferta ? rows.find((r) => keyOf(r) === f.oferta) : null;
+		const mark = o && !$("ivMarkWrap").hidden && $("ivMark").checked;
+		$("ivDlg").close();
+		iv.month = f.fecha.slice(0, 7);
+		const what = `${f.empresa}${f.puesto ? " · " + f.puesto : ""} (${f.fecha}${f.hora ? " " + f.hora : ""})`;
+		saveIv(upsertIv(item), `${editing ? "Entrevista cambiada" : "Entrevista añadida"}: ${what}`, mark ? "" : "Entrevista guardada");
+		if (mark) {
+			const v = ivTarget(f);
+			const patch = { estado: v };
+			if (!o.fecha_respuesta) patch.fecha_respuesta = today();
+			if (!header.includes("fecha_respuesta")) header.push("fecha_respuesta");
+			save(keyOf(o), patch, `Estado «${v}»: ${o.puesto} (${o.empresa || "sin empresa"})`,
+				`Entrevista guardada · candidatura en «${v === "entrevista" ? "Entrevista" : "Prueba técnica"}»`);
+		}
+	}
+	function deleteIv() {
+		const x = iv.list.find((i) => i.id === iv.editing);
+		if (!x || !canWrite) return;
+		const when = dayDate(x.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+		if (!confirm(`¿Eliminar la entrevista con ${x.empresa || "esta empresa"} del ${when}?`)) return;
+		$("ivDlg").close();
+		saveIv(removeIv(x.id), `Entrevista eliminada: ${x.empresa || "sin empresa"} (${x.fecha})`, "Entrevista eliminada");
+	}
+
+	/* Exportar al calendario del móvil o de Google */
+	const compactDay = (iso, hm) => iso.replace(/-/g, "") + (hm ? "T" + hm.replace(":", "") + "00" : "");
+	function ivRange(f) {
+		if (!f.hora) {   // todo el día: el fin es el día siguiente
+			const n = dayDate(f.fecha); n.setDate(n.getDate() + 1);
+			return [compactDay(f.fecha), compactDay(isoOf(n))];
+		}
+		let end = f.fin && f.fin > f.hora ? f.fin : "";
+		if (!end) {   // sin hora de fin: una hora
+			const [h, mi] = f.hora.split(":").map(Number), t = Math.min(h * 60 + mi + 60, 23 * 60 + 59);
+			end = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+		}
+		return [compactDay(f.fecha, f.hora), compactDay(f.fecha, end)];
+	}
+	const ivSummary = (f) => `${["Prueba técnica", "Dinámica de grupo"].includes(f.tipo) ? f.tipo : "Entrevista"} · ${f.empresa || "empresa"}`;
+	const ivDetails = (f) => [f.puesto, f.tipo && f.tipo !== "Otra" ? `Tipo: ${f.tipo}` : "", f.notas].filter(Boolean).join("\n");
+	function gcalUrl(f) {
+		const [a, b] = ivRange(f);
+		const p = new URLSearchParams({ action: "TEMPLATE", text: ivSummary(f), dates: `${a}/${b}`, details: ivDetails(f), location: f.lugar || "" });
+		if (f.hora) p.set("ctz", Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Madrid");
+		return "https://calendar.google.com/calendar/render?" + p;
+	}
+	const icsText = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+	const icsFold = (line) => line.length <= 70 ? line : line.match(/.{1,70}/gu).join("\r\n ");
+	function downloadIcs(list, name) {
+		const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+		const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Aracne//Entrevistas//ES", "CALSCALE:GREGORIAN"];
+		for (const f of list) {
+			const [a, b] = ivRange(f);
+			const dt = (k, v) => f.hora ? `${k}:${v}` : `${k};VALUE=DATE:${v}`;   // hora local del dispositivo
+			lines.push("BEGIN:VEVENT", `UID:${f.id || newIvId()}@aracne`, `DTSTAMP:${stamp}`, dt("DTSTART", a), dt("DTEND", b),
+				`SUMMARY:${icsText(ivSummary(f))}`);
+			if (f.lugar) lines.push(`LOCATION:${icsText(f.lugar)}`);
+			if (/^https?:\/\//i.test(f.lugar || "")) lines.push(`URL:${f.lugar}`);
+			if (ivDetails(f)) lines.push(`DESCRIPTION:${icsText(ivDetails(f))}`);
+			if (f.hora) lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(ivSummary(f))}`, "TRIGGER:-PT1H", "END:VALARM");
+			lines.push("END:VEVENT");
+		}
+		lines.push("END:VCALENDAR");
+		const url = URL.createObjectURL(new Blob([lines.map(icsFold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+		const a = el("a", { href: url, download: `${name}.ics` });
+		document.body.append(a); a.click(); a.remove();
+		setTimeout(() => URL.revokeObjectURL(url), 4000);
+	}
+	const slugOf = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "entrevista";
+
+	$("calPrev").addEventListener("click", () => { const [y, m] = iv.month.split("-").map(Number); iv.month = isoOf(new Date(y, m - 2, 1)).slice(0, 7); renderCal(); });
+	$("calNext").addEventListener("click", () => { const [y, m] = iv.month.split("-").map(Number); iv.month = isoOf(new Date(y, m, 1)).slice(0, 7); renderCal(); });
+	$("calToday").addEventListener("click", () => { iv.month = today().slice(0, 7); renderCal(); });
+	$("calAdd").addEventListener("click", () => {
+		const now = today();
+		openIv(null, iv.month === now.slice(0, 7) ? now : iv.month + "-01");
+	});
+	$("ivForm").addEventListener("submit", submitIv);
+	$("ivForm").addEventListener("input", syncIv);
+	$("ivOffer").addEventListener("change", () => {
+		const o = rows.find((r) => keyOf(r) === $("ivOffer").value);
+		if (o) { $("ivEmpresa").value = o.empresa || ""; $("ivPuesto").value = o.puesto || ""; }
+		syncIv();
+	});
+	$("ivDel").addEventListener("click", deleteIv);
+	$("ivIcs").addEventListener("click", () => { const f = Object.assign({ id: iv.editing }, ivForm()); downloadIcs([f], `entrevista-${slugOf(f.empresa)}-${f.fecha}`); });
+	for (const b of document.querySelectorAll("#ivDlg [data-close]")) b.addEventListener("click", () => $("ivDlg").close());
+	$("ivDlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 	// Expuesto solo para las pruebas automáticas.
 	window.__aracne = { parseCSV, toCSV, readMap, readList, readScalar, writeMap, writeList, writeScalar, yamlStr };
